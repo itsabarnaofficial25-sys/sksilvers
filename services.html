@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - SK Silvers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        :root {
+            --dark-green: #0a3d2e;
+            --medium-green: #1b5e3e;
+            --light-green: #2e8b57;
+            --card-dark: #124c3a;
+            --silver: #c0c0c0;
+            --bright-silver: #e8e8e8;
+            --dark-silver: #a0a0a0;
+            --white: #ffffff;
+            --black: #222222;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --gold: #d4af37;
+            --light-bg: #f9f9f9;
+            --card-dark: #124c3a;
+            --text-muted: #cfd8d3;
+            --gradient-green: linear-gradient(135deg, #0a3d2e 0%, #1b5e3e 100%);
+            --gradient-silver: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+
+        .tamil-font {
+            font-family: 'Noto Sans Tamil', sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ===== IMAGE SLIDER ===== */
+        .image-slider-section {
+            width: 100%;
+            background: #f5f5f5;
+            padding: 30px 0;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 92%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Wrapper */
+        .slider-wrapper {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Track */
+        .slider-track {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.6s ease-in-out;
+            will-change: transform;
+        }
+
+        /* Images */
+        .slider-track img {
+            width: 300px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        /* ===== ARROW BUTTONS ===== */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--dark-silver);
+            color: var(--dark-green);
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .slider-btn:hover {
+            background: var(--medium-green);
+            color: var(--silver);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        /* Desktop position */
+        .slider-btn.prev {
+            left: -18px;
+        }
+
+        .slider-btn.next {
+            right: -18px;
+        }
+
+        /* ================= MOBILE FIX ================= */
+        @media (max-width: 768px) {
+
+            .slider-container {
+                width: 96%;
+            }
+
+            .slider-track img {
+                width: 220px;
+                height: 140px;
+            }
+
+            .slider-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+                background: var(--silver);
+            }
+
+            .slider-btn:hover {
+                background: var(--medium-green);
+                color: var(--silver);
+                transform: translateY(-50%) scale(1.05);
+            }
+
+            /* Keep arrows INSIDE slider on mobile */
+            .slider-btn.prev {
+                left: 6px;
+            }
+
+            .slider-btn.next {
+                right: 6px;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 480px) {
+            .slider-track img {
+                width: 190px;
+                height: 120px;
+            }
+
+            .slider-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+        }
+
+        /* Services Banner */
+        .services-banner {
+            min-height: 90vh;
+            /* full screen on desktop */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(112, 109, 109, 0.18),
+                    /* very light neutral grey */
+                    rgba(0, 0, 0, 0.18)),
+                url("images/services-silverbar.png");
+
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .banner-content {
+            max-width: 800px;
+            color: #ffffff;
+            /* text color */
+        }
+
+        .banner-tag {
+            display: block;
+            font-size: 30px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .banner-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Medium screens (tablets) */
+        @media (max-width: 992px) {
+            .services-banner {
+                min-height: 70vh;
+                padding: 50px 20px;
+            }
+
+            .banner-content h1 {
+                font-size: 40px;
+            }
+
+            .banner-content p {
+                font-size: 17px;
+            }
+        }
+
+        /* Small screens (mobiles) */
+        @media (max-width: 768px) {
+            .services-banner {
+                min-height: 60vh;
+                padding: 40px 15px;
+            }
+
+            .banner-content h1 {
+                font-size: 32px;
+            }
+
+            .banner-content p {
+                font-size: 16px;
+            }
+
+            .banner-tag {
+                font-size: 12px;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* Extra small screens (very small mobiles) */
+        @media (max-width: 480px) {
+            .services-banner {
+                min-height: 50vh;
+                padding: 30px 10px;
+            }
+
+            .banner-content h1 {
+                font-size: 28px;
+            }
+
+            .banner-content p {
+                font-size: 14px;
+            }
+
+            .banner-tag {
+                margin-top: 50px;
+                font-size: 16px;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(10, 61, 46, 0.95);
+            color: var(--silver);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(10, 61, 46, 0.98);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 40px;
+            transition: all 0.3s ease;
+        }
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #e6e6e6;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+        }
+
+        .logo-highlight {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .logo-text {
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .header-container {
+                padding: 12px 20px;
+            }
+        }
+
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav a {
+            color: var(--silver);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 5px 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--bright-silver);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--silver), var(--bright-silver));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav-active {
+            color: var(--bright-silver);
+        }
+
+        .nav-active::after {
+            width: 100%;
+        }
+
+        .lang-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px 15px;
+            background-color: rgba(192, 192, 192, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(192, 192, 192, 0.2);
+        }
+
+        .lang-toggle:hover {
+            background-color: rgba(192, 192, 192, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .lang-toggle .lang-label {
+            font-weight: normal;
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle .active-lang {
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .lang-toggle .inactive-lang {
+            font-weight: normal;
+            color: #aaa;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Page Sections */
+        .page {
+            padding: 120px 0 80px;
+            min-height: 80vh;
+        }
+
+        /* UPDATED: Full Width Core Services Section */
+        .core-services {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            padding: 100px 0;
+            background: linear-gradient(180deg, #0a3d2e 0%, #06281f 100%);
+            overflow: hidden;
+        }
+
+        .services-container {
+            max-width: 1280px;
+            margin: auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        /* HEADINGS */
+        .section-subtitle {
+            color: #cfdad5;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: #ffffff;
+            margin: 16px 0;
+        }
+
+        .section-desc {
+            max-width: 760px;
+            margin: 0 auto 90px;
+            color: #cfdad5;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* ================= GRID ================= */
+        .services-layout {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ================= SERVICE CARDS ================= */
+        .service-column {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .service-item {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 32px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(6px);
+            text-align: left;
+            transition: 0.3s ease;
+        }
+
+        .service-item:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-item i {
+            font-size: 30px;
+            color: #e6e6e6;
+            margin-bottom: 12px;
+        }
+
+        .service-item h4 {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .service-item p {
+            font-size: 0.95rem;
+            color: #d0d7d4;
+            line-height: 1.6;
+        }
+
+        /* ================= CENTER IMAGE ================= */
+        .service-center img {
+            width: 320px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid var(--silver);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Modern Process Section */
+        .process-section {
+            padding: 120px 0;
+            background: radial-gradient(circle at top, #ffffff, #f2f4f3);
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .page-title h2 {
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: var(--dark-green);
+            position: relative;
+            letter-spacing: 1px;
+        }
+
+        /* Minimal underline */
+        .page-title h2::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 3px;
+            margin: 18px auto 0;
+            background: linear-gradient(var(--dark-green), var(--silver));
+            border-radius: 10px;
+        }
+
+        /* Steps layout */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        /* Step card */
+        .process-step {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 45px 30px;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.08);
+            transition: all 0.45s cubic-bezier(.4, 0, .2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle glow on hover */
+        .process-step::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(180, 180, 180, 0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .process-step:hover::before {
+            opacity: 1;
+        }
+
+        .process-step:hover {
+            transform: translateY(-14px) scale(1.02);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Step number – floating pill */
+        .step-number {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            margin: 0 auto 28px;
+            background: linear-gradient(135deg, var(--dark-green), var(--medium-green));
+            color: var(--silver);
+            font-size: 1.6rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Title */
+        .step-content h3 {
+            font-size: 1.55rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: var(--dark-green);
+        }
+
+        /* Description */
+        .step-content p {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: #555;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background-color: var(--white);
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark-green);
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #555;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(to right, var(--dark-green), var(--medium-green));
+            color: var(--bright-silver);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(10, 61, 46, 0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(10, 61, 46, 0.3);
+            color: white;
+        }
+
+        /* SECTION */
+        .services-section {
+            padding: 40px 0 90px;
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark-green);
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--dark-green), var(--silver));
+        }
+
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* CARD - UPDATED WITH BETTER STYLING */
+        .service-card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* CARD HOVER - ENHANCED */
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15);
+            border-color: var(--silver);
+        }
+
+        .service-card:hover .service-img-wrap img {
+            transform: scale(1.1);
+        }
+
+        .service-card:hover .service-category {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* IMAGE */
+        .service-img-wrap {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* IMAGE OVERLAY */
+        .img-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(11, 61, 46, 0.1), rgba(11, 61, 46, 0.3));
+            z-index: 1;
+        }
+
+        .service-category {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--dark-silver);
+            color: var(--dark-green);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            z-index: 2;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        /* CONTENT */
+        .service-content {
+            padding: 30px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-content h3 {
+            font-size: 1.6rem;
+            color: var(--dark-green);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .service-content p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* EXPANDABLE CONTENT - UPDATED */
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 0;
+            position: relative;
+        }
+
+        .expandable-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--silver);
+            border-radius: 2px;
+        }
+
+        .service-card.active .expandable-content {
+            max-height: 300px;
+            margin-top: 20px;
+        }
+
+        .expandable-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            padding-top: 10px;
+        }
+
+        /* UPDATED VIEW MORE BUTTON - MUCH MORE ATTRACTIVE */
+        .service-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--dark-green), var(--medium-green));
+            border: none;
+            border-radius: 50px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            width: 100%;
+            text-decoration: none;
+            position: relative;
+            padding: 0;
+            box-shadow: 0 4px 15px rgba(10, 61, 46, 0.2);
+        }
+
+        .service-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .service-btn:hover::before {
+            left: 100%;
+        }
+
+        .service-btn span {
+            padding: 16px 20px;
+            font-weight: 600;
+            color: var(--white);
+            transition: all 0.3s ease;
+            flex-grow: 1;
+            text-align: center;
+            letter-spacing: 0.5px;
+            font-size: 1rem;
+        }
+
+        .service-btn i {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 16px 20px;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            width: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-btn:hover {
+            background: linear-gradient(135deg, var(--medium-green), var(--light-green));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(10, 61, 46, 0.3);
+        }
+
+        .service-card.active .service-btn {
+            background: linear-gradient(135deg, #2e8b57, #3cb371);
+        }
+
+        .service-btn .fa-arrow-right {
+            transition: transform 0.3s ease;
+        }
+
+        .service-card.active .service-btn .fa-arrow-right {
+            transform: rotate(90deg);
+        }
+
+        /* BADGE FOR CARD COUNT */
+        .service-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--dark-silver);
+            color: var(--dark-green);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 2;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* SEARCH BAR - ENHANCED */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 16px 25px;
+            border: 2px solid #e1e1e1;
+            border-radius: 12px;
+            font-size: 1rem;
+            color: var(--dark-green);
+            transition: all 0.3s ease;
+            background-color: white;
+            padding-right: 60px;
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .search-container i {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus+i {
+            color: var(--dark-green);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* NO RESULTS MESSAGE */
+        .no-results {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: var(--silver);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* ===== Back to Top Button ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+
+            width: 48px;
+            height: 48px;
+
+            background: linear-gradient(135deg,
+                    #f2f2f2,
+                    #d9d9d9,
+                    #bfbfbf,
+                    #e6e6e6);
+            color: #0a3d2e;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 1.3rem;
+
+            z-index: 9999;
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.35s ease;
+
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Show state */
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Hover effect – same feel as contact page */
+        .back-to-top:hover {
+            background: linear-gradient(135deg, var(--dark-green), var(--green));
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(10, 61, 46, 0.45);
+        }
+
+        /* ===== Mobile adjustments ===== */
+        @media (max-width: 768px) {
+            .back-to-top {
+                bottom: 22px;
+                right: 18px;
+                width: 46px;
+                height: 46px;
+                font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .back-to-top {
+                bottom: 18px;
+                right: 15px;
+                width: 44px;
+                height: 44px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .services-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .service-center {
+                order: -1;
+                margin-bottom: 40px;
+                min-height: 350px;
+            }
+
+            .service-item {
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .page-title h2 {
+                font-size: 2.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 61, 46, 0.98);
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                gap: 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s ease;
+                z-index: 999;
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+                backdrop-filter: blur(10px);
+            }
+
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav a {
+                display: block;
+                padding: 20px;
+                border-bottom: 1px solid rgba(192, 192, 192, 0.1);
+                font-size: 1.2rem;
+            }
+
+            nav a::after {
+                display: none;
+            }
+
+            .service-center img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .section-desc {
+                font-size: 1rem;
+                margin-bottom: 50px;
+            }
+
+            .page-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .company-header h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .service-center {
+                padding: 20px;
+                min-height: 300px;
+            }
+
+            .service-center img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .service-item {
+                padding: 25px 20px;
+            }
+
+            .service-btn span {
+                padding: 14px 15px;
+                font-size: 0.9rem;
+            }
+
+            .service-btn i {
+                padding: 14px 15px;
+                width: 50px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .service-content {
+                padding: 25px 20px 20px;
+            }
+
+            .page-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .search-container {
+                margin-bottom: 30px;
+            }
+
+            .search-container input {
+                padding: 14px 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-img-wrap {
+                height: 180px;
+            }
+
+            .service-content h3 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header id="mainHeader">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-highlight">SK</span>
+                <span class="logo-text">Silver Buyer & Seller</span>
+            </a>
+
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav>
+                <ul id="navMenu">
+                    <!-- ✅ Add IDs to all navigation links -->
+                    <li><a href="index.html" id="navHome">Home</a></li>
+                    <li><a href="services.html" class="nav-active" id="navServices">Services</a></li>
+                    <li><a href="contact.html" id="navContact">Contact</a></li>
+
+                    <!-- Toggle Button -->
+                    <div class="lang-toggle">
+                        <span id="enLabel">English</span>
+                        <label class="switch">
+                            <input type="checkbox" id="langToggle">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="taLabel">தமிழ்</span>
+                    </div>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="services-banner">
+        <div class="banner-content">
+            <span class="banner-tag" id="bannerTag">TRUSTED SILVER BUYERS & SELLERS</span>
+            <h1 id="bannerTitle">Buy & Sell Old Silver with Confidence</h1>
+        </div>
+    </section>
+
+    <!-- Services Page Content -->
+    <section class="page">
+        <div class="container">
+            <!-- Core Services Section -->
+            <section class="core-services">
+                <div class="services-container">
+                    <p class="section-subtitle" id="coreServicesSubtitle">TRUSTED SILVER BUYERS & SELLERS</p>
+                    <h2 class="section-title" id="coreServicesTitle">Buy & Sell Old Silver with Confidence</h2>
+                    <p class="section-desc" id="coreServicesDesc">
+                        We provide transparent silver buying and selling services based on
+                        accurate weight, purity testing, and live market prices.
+                    </p>
+
+                    <div class="services-layout">
+                        <!-- LEFT -->
+                        <div class="service-column">
+                            <div class="service-item">
+                                <i class="fas fa-scale-balanced"></i>
+                                <h4 id="service1Title">Accurate Weight</h4>
+                                <p id="service1Desc">
+                                    Digital weighing systems ensure exact old silver measurement
+                                    with no hidden deductions.
+                                </p>
+                            </div>
+
+                            <div class="service-item">
+                                <i class="fas fa-certificate"></i>
+                                <h4 id="service2Title">Purity Tested</h4>
+                                <p id="service2Desc">
+                                    Silver is tested using modern purity checking methods
+                                    for fair valuation.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- CENTER -->
+                        <div class="service-center">
+                            <img src="./images/c1.png" alt="Silver Buy Sell">
+                        </div>
+
+                        <!-- RIGHT -->
+                        <div class="service-column">
+                            <div class="service-item">
+                                <i class="fas fa-hand-holding-dollar"></i>
+                                <h4 id="service3Title">Best Market Price</h4>
+                                <p id="service3Desc">
+                                    We offer competitive silver rates aligned with
+                                    current market values.
+                                </p>
+                            </div>
+
+                            <div class="service-item">
+                                <i class="fas fa-shield-halved"></i>
+                                <h4 id="service4Title">Trusted & Secure</h4>
+                                <p id="service4Desc">
+                                    Years of experience in silver buy & sell
+                                    with complete transparency.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="services-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2 id="servicesSectionTitle">Our Silver Services</h2>
+                    </div>
+
+                    <div class="services-grid" id="services-grid">
+                        <!-- Silver Buy -->
+                        <div class="service-card">
+                            <div class="service-badge">1</div>
+                            <div class="service-img-wrap">
+                                <img src="./images/services.jpeg" alt="Silver Buy">
+                                <div class="img-overlay"></div>
+                                <div class="service-category" id="serviceCard1Category">SILVER BUY</div>
+                            </div>
+                            <div class="service-content">
+                                <h3 id="serviceCard1Title">Silver Buy</h3>
+                                <p id="serviceCard1Desc">We offer high-quality pure silver at the best market price with
+                                    complete
+                                    transparency.</p>
+                                <div class="expandable-content">
+                                    <p id="serviceCard1More">Whether you are purchasing silver for investment,
+                                        jewellery, or industrial use,
+                                        we ensure certified purity, accurate weight, and trusted pricing based on live
+                                        market rates.</p>
+                                </div>
+                                <div class="service-btn" onclick="toggleCard(this)">
+                                    <span id="serviceCard1Btn">VIEW MORE DETAILS</span><i
+                                        class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Silver Sell -->
+                        <div class="service-card">
+                            <div class="service-badge">2</div>
+                            <div class="service-img-wrap">
+                                <img src="./images/c5.png" alt="Silver Sell">
+                                <div class="img-overlay"></div>
+                                <div class="service-category" id="serviceCard2Category">SILVER SELL</div>
+                            </div>
+                            <div class="service-content">
+                                <h3 id="serviceCard2Title">Silver Sell</h3>
+                                <p id="serviceCard2Desc">Sell your silver securely and confidently with instant
+                                    evaluation and fair pricing.</p>
+                                <div class="expandable-content">
+                                    <p id="serviceCard2More">We accept all forms of silver including bars, coins,
+                                        jewellery, utensils, and scrap silver. Our experts provide accurate testing and
+                                        immediate settlement.</p>
+                                </div>
+                                <div class="service-btn" onclick="toggleCard(this)">
+                                    <span id="serviceCard2Btn">VIEW MORE DETAILS</span><i
+                                        class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Old Silver Instant Cash -->
+                        <div class="service-card">
+                            <div class="service-badge">3</div>
+                            <div class="service-img-wrap">
+                                <img src="./images/services1.jpeg" alt="Old Silver Cash">
+                                <div class="img-overlay"></div>
+                                <div class="service-category" id="serviceCard3Category">INSTANT CASH</div>
+                            </div>
+                            <div class="service-content">
+                                <h3 id="serviceCard3Title">Old Silver Instant Cash</h3>
+                                <p id="serviceCard3Desc">Convert your old or unused silver into instant cash at the best
+                                    rate.</p>
+                                <div class="expandable-content">
+                                    <p id="serviceCard3More">Broken silver items, old jewellery, damaged utensils, or
+                                        scrap silver are accepted. Get on-the-spot cash with quick testing and
+                                        transparent calculations.</p>
+                                </div>
+                                <div class="service-btn" onclick="toggleCard(this)">
+                                    <span id="serviceCard3Btn">VIEW MORE DETAILS</span><i
+                                        class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Silver Exchange -->
+                        <div class="service-card">
+                            <div class="service-badge">4</div>
+                            <div class="service-img-wrap">
+                                <img src="./images/banner.jpg" alt="Silver Exchange">
+                                <div class="img-overlay"></div>
+                                <div class="service-category" id="serviceCard4Category">EXCHANGE</div>
+                            </div>
+                            <div class="service-content">
+                                <h3 id="serviceCard4Title">Silver Exchange</h3>
+                                <p id="serviceCard4Desc">Upgrade your old silver by exchanging it for new silver
+                                    products.</p>
+                                <div class="expandable-content">
+                                    <p id="serviceCard4More">We provide flexible exchange options with minimal
+                                        deduction, allowing you to replace your old silver with newly crafted or
+                                        investment-grade silver.</p>
+                                </div>
+                                <div class="service-btn" onclick="toggleCard(this)">
+                                    <span id="serviceCard4Btn">VIEW MORE DETAILS</span><i
+                                        class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Silver Rate Consultation -->
+                        <div class="service-card">
+                            <div class="service-badge">5</div>
+                            <div class="service-img-wrap">
+                                <img src="./images/services3.jpeg" alt="Silver Rate">
+                                <div class="img-overlay"></div>
+                                <div class="service-category" id="serviceCard5Category">LIVE RATES</div>
+                            </div>
+                            <div class="service-content">
+                                <h3 id="serviceCard5Title">Silver Rate Consultation</h3>
+                                <p id="serviceCard5Desc">Get expert guidance on current silver prices and market trends.
+                                </p>
+                                <div class="expandable-content">
+                                    <p id="serviceCard5More">We help customers make informed decisions by providing
+                                        real-time silver rates, investment advice, and future price insights.</p>
+                                </div>
+                                <div class="service-btn" onclick="toggleCard(this)">
+                                    <span id="serviceCard5Btn">VIEW MORE DETAILS</span><i
+                                        class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bulk / Scrap Silver -->
+                        <div class="service-card">
+                            <div class="service-badge">6</div>
+                            <div class="service-img-wrap">
+                                <img src="./images/services2.jpeg" alt="Bulk Silver">
+                                <div class="img-overlay"></div>
+                                <div class="service-category" id="serviceCard6Category">BULK SILVER</div>
+                            </div>
+                            <div class="service-content">
+                                <h3 id="serviceCard6Title">Bulk & Scrap Silver Purchase</h3>
+                                <p id="serviceCard6Desc">We purchase bulk silver and industrial scrap at competitive
+                                    rates.</p>
+                                <div class="expandable-content">
+                                    <p id="serviceCard6More">Ideal for industries, workshops, and wholesalers. Accurate
+                                        weight measurement, purity testing, and instant settlement guaranteed.</p>
+                                </div>
+                                <div class="service-btn" onclick="toggleCard(this)">
+                                    <span id="serviceCard6Btn">VIEW MORE DETAILS</span><i
+                                        class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Process Section -->
+            <div class="process-section">
+                <div class="container">
+                    <div class="page-title">
+                        <h2 id="processTitle">Our Service Process</h2>
+                    </div>
+
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3 id="step1Title">Consultation</h3>
+                                <p id="step1Text">We discuss your requirements, preferences, and budget to understand
+                                    your vision.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3 id="step2Title">Valuation & Quotation</h3>
+                                <p id="step2Text">We assess your silver items and provide a detailed quote for your
+                                    approval.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3 id="step3Title">Craftsmanship</h3>
+                                <p id="step3Text">Master artisans handcraft your piece with precision and attention to
+                                    detail.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3 id="step4Title">Delivery & Payment</h3>
+                                <p id="step4Text">Your finished piece is delivered with certification or instant payment
+                                    for bought items.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <div class="container">
+                    <div class="cta-content">
+                        <h2 id="ctaTitle">Ready to Transform Your Silver?</h2>
+                        <p id="ctaText">Whether you want to sell old silver, create custom pieces, or restore family
+                            heirlooms, our team of experts is here to help you every step of the way.</p>
+                        <a href="contact.html" class="cta-btn" id="ctaBtn">Contact Us Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="image-slider-section">
+        <div class="slider-container">
+
+            <!-- Left Arrow -->
+            <button class="slider-btn prev">&#10094;</button>
+
+            <div class="slider-wrapper">
+                <div class="slider-track">
+                    <img src="images/slider1.jpeg">
+                    <img src="images/slider0.jpg">
+                    <img src="images/slider3.jpg">
+                    <img src="images/c1.png">
+                    <img src="images/c5.png">
+                    <img src="images/banner.jpg">
+                    <img src="images/slider4.webp">
+                    <img src="images/slider2.jpg">
+                </div>
+            </div>
+
+            <!-- Right Arrow -->
+            <button class="slider-btn next">&#10095;</button>
+
+        </div>
+    </section>
+
+
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+    <!-- Rounded Sticky Social Icons -->
+    <div class="sticky-social rounded">
+        <a href="tel:+9183109 83412" class="call" title="Call Us">
+            <i class="fas fa-phone"></i>
+        </a>
+
+        <a href="https://wa.me/7867859665" target="_blank" class="whatsapp" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <a href="https://www.instagram.com/sksilverbuyer/?hl=en" target="_blank" class="instagram" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://www.facebook.com/profile.php?id=61587122295375" target="_blank" class="facebook"
+            title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Get In Touch -->
+            <div class="footer-box">
+                <h3 id="footerGetInTouch">Get In Touch</h3>
+                <ul class="footer-contact">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="footerAddress">No.64 Uppara Street, Coimbatore - 641001</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span id="footerPhone">78678 59665<br>83109 83412</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span id="footerEmail">sksilverbuyer@gmail.com</span>
+                    </li>
+                    <li class="gst-line">
+                        <i class="fas fa-file-invoice"></i>
+                        <span id="footerGST"><strong>GSTIN:</strong> 33EQAPA2263M2Z2</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-box">
+                <h3 id="footerQuickLinks">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html" id="footerHome">› Home</a></li>
+                    <li><a href="services.html" id="footerServices">› Services</a></li>
+                    <li><a href="contact.html" id="footerContact">› Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Mini Gallery -->
+            <div class="footer-box">
+                <h3 id="footerMiniGallery">Mini Gallery</h3>
+                <div class="footer-gallery">
+                    <img src="./images/f1.webp" alt="Silver Item 1">
+                    <img src="./images/f2.jpeg" alt="Silver Item 2">
+                    <img src="./images/f3.jfif" alt="Silver Item 3">
+                    <img src="./images/f4.webp" alt="Silver Item 4">
+                    <img src="./images/f5.webp" alt="Silver Item 5">
+                    <img src="./images/f6.jpg" alt="Silver Item 6">
+                </div>
+            </div>
+
+            <!-- Consultation -->
+            <div class="footer-box">
+                <h3 id="footerConsultationTitle">Get Free Consultation</h3>
+                <p id="footerConsultationText">
+                    Share your contact details and our interior experts
+                    will call you with design ideas & pricing.
+                </p>
+                <form class="footer-form" onsubmit="openWhatsApp(event)">
+                    <input type="tel" id="phoneNumber" placeholder="Your Phone Number" required maxlength="10"
+                        pattern="[0-9]{10}" inputmode="numeric"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);">
+
+                    <button type="submit" id="footerGetQuote">Get Quote</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 SK Silver Buyer and Seller. All Rights Reserved.<br>
+            Designed by <strong>Rohil Technology</strong>
+        </div>
+    </footer>
+<script>
+    // Wait for DOM to be fully loaded
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Set current year in footer
+        const currentYearElement = document.getElementById('currentYear');
+        if (currentYearElement) {
+            currentYearElement.textContent = new Date().getFullYear();
+        }
+
+        /* ==========================
+           LANGUAGE DATA
+        ========================== */
+        const translations = {
+            en: {
+                // Navigation
+                navHome: "Home",
+                navServices: "Services",
+                navContact: "Contact",
+                enLabel: "English",
+                taLabel: "தமிழ்",
+
+                // Banner
+                bannerTag: "Trusted Silver Buyers & Sellers for 25 Years",
+                bannerTitle: "Premium Buyers & Sellers of Old Silver",
+
+                // Core Services
+                coreServicesSubtitle: "TRUSTED SILVER BUYERS & SELLERS",
+                coreServicesTitle: "Buy & Sell Old Silver with Confidence",
+                coreServicesDesc: "We provide transparent silver buying and selling services based on accurate weight, purity testing, and live market prices.",
+
+                service1Title: "Accurate Weight",
+                service1Desc: "Digital weighing systems ensure exact old silver measurement with no hidden deductions.",
+                service2Title: "Purity Tested",
+                service2Desc: "Silver is tested using modern purity checking methods for fair valuation.",
+                service3Title: "Best Market Price",
+                service3Desc: "We offer competitive silver rates aligned with current market values.",
+                service4Title: "Trusted & Secure",
+                service4Desc: "Years of experience in silver buy & sell with complete transparency.",
+
+                // Services Section
+                servicesSectionTitle: "Our Silver Services",
+
+                // Service Cards
+                serviceCard1Category: "SILVER BUY",
+                serviceCard1Title: "Silver Buy",
+                serviceCard1Desc: "We offer high-quality pure silver at the best market price with complete transparency.",
+                serviceCard1More: "Whether you are purchasing silver for investment, jewellery, or industrial use, we ensure certified purity, accurate weight, and trusted pricing based on live market rates.",
+                serviceCard1Btn: "VIEW MORE DETAILS",
+
+                serviceCard2Category: "SILVER SELL",
+                serviceCard2Title: "Silver Sell",
+                serviceCard2Desc: "Sell your silver securely and confidently with instant evaluation and fair pricing.",
+                serviceCard2More: "We accept all forms of silver including bars, coins, jewellery, utensils, and scrap silver. Our experts provide accurate testing and immediate settlement.",
+                serviceCard2Btn: "VIEW MORE DETAILS",
+
+                serviceCard3Category: "INSTANT CASH",
+                serviceCard3Title: "Old Silver Instant Cash",
+                serviceCard3Desc: "Convert your old or unused silver into instant cash at the best rate.",
+                serviceCard3More: "Broken silver items, old jewellery, damaged utensils, or scrap silver are accepted. Get on-the-spot cash with quick testing and transparent calculations.",
+                serviceCard3Btn: "VIEW MORE DETAILS",
+
+                serviceCard4Category: "EXCHANGE",
+                serviceCard4Title: "Silver Exchange",
+                serviceCard4Desc: "Upgrade your old silver by exchanging it for new silver products.",
+                serviceCard4More: "We provide flexible exchange options with minimal deduction, allowing you to replace your old silver with newly crafted or investment-grade silver.",
+                serviceCard4Btn: "VIEW MORE DETAILS",
+
+                serviceCard5Category: "LIVE RATES",
+                serviceCard5Title: "Silver Rate Consultation",
+                serviceCard5Desc: "Get expert guidance on current silver prices and market trends.",
+                serviceCard5More: "We help customers make informed decisions by providing real-time silver rates, investment advice, and future price insights.",
+                serviceCard5Btn: "VIEW MORE DETAILS",
+
+                serviceCard6Category: "BULK SILVER",
+                serviceCard6Title: "Bulk & Scrap Silver Purchase",
+                serviceCard6Desc: "We purchase bulk silver and industrial scrap at competitive rates.",
+                serviceCard6More: "Ideal for industries, workshops, and wholesalers. Accurate weight measurement, purity testing, and instant settlement guaranteed.",
+                serviceCard6Btn: "VIEW MORE DETAILS",
+
+                // Process Section
+                processTitle: "Our Service Process",
+                step1Title: "Consultation",
+                step1Text: "We discuss your requirements, preferences, and budget to understand your vision.",
+                step2Title: "Valuation & Quotation",
+                step2Text: "We assess your silver items and provide a detailed quote for your approval.",
+                step3Title: "Craftsmanship",
+                step3Text: "Master artisans handcraft your piece with precision and attention to detail.",
+                step4Title: "Delivery & Payment",
+                step4Text: "Your finished piece is delivered with certification or instant payment for bought items.",
+
+                // CTA Section
+                ctaTitle: "Ready to Transform Your Silver?",
+                ctaText: "Whether you want to sell old silver, create custom pieces, or restore family heirlooms, our team of experts is here to help you every step of the way.",
+                ctaBtn: "Contact Us Now",
+
+                // Footer
+                footerGetInTouch: "Get In Touch",
+                footerAddress: "No.64 Uppara Street, Coimbatore - 641001",
+                footerPhone: "78678 59665<br>83109 83412",
+                footerEmail: "sksilverbuyer@gmail.com",
+                footerGST: "<strong>GSTIN:</strong> 33EQAPA2263M2Z2",
+                footerQuickLinks: "Quick Links",
+                footerMiniGallery: "Mini Gallery",
+                footerConsultationTitle: "Get Free Consultation",
+                footerConsultationText: "Share your contact details and our interior experts will call you with design ideas & pricing.",
+                footerHome: "Home",
+                footerServices: "Services",
+                footerContact: "Contact",
+                footerGetQuote: "Get Quote",
+                phonePlaceholder: "Your Phone Number",
+
+                // Button texts
+                viewMore: "VIEW MORE DETAILS",
+                viewLess: "VIEW LESS"
+            },
+            ta: {
+                // Navigation
+                navHome: "முகப்பு",
+                navServices: "சேவைகள்",
+                navContact: "தொடர்பு",
+                enLabel: "English",
+                taLabel: "தமிழ்",
+
+                // Banner
+                bannerTag: "25 ஆண்டுகளாக நம்பிக்கைக்குரிய வெள்ளி வாங்குபவர்கள் & விற்பவர்கள்",
+                bannerTitle: "நம்பகமான உயர்தர பழைய வெள்ளி வாங்குபவர்கள் மற்றும் விற்பனையாளர்கள்",
+
+                // Core Services
+                coreServicesSubtitle: "நம்பகமான வெள்ளி வாங்குபவர்கள் & விற்பனையாளர்கள்",
+                coreServicesTitle: "பழைய வெள்ளியை நம்பிக்கையுடன் வாங்கவும் விற்கவும்",
+                coreServicesDesc: "துல்லியமான எடை, தூய்மை சோதனை மற்றும் நேரடி சந்தை விலைகளை அடிப்படையாகக் கொண்ட வெளிப்படையான வெள்ளி வாங்குதல் மற்றும் விற்பனை சேவைகளை நாங்கள் வழங்குகிறோம்.",
+
+                service1Title: "துல்லியமான எடை",
+                service1Desc: "டிஜிட்டல் எடை அளவிடும் அமைப்புகள் மறைந்துள்ள விலக்குகள் இல்லாமல் சரியான பழைய வெள்ளி அளவீட்டை உறுதி செய்கின்றன.",
+                service2Title: "தூய்மை சோதிக்கப்பட்டது",
+                service2Desc: "நியாயமான மதிப்பீட்டிற்காக நவீன தூய்மை சோதனை முறைகளைப் பயன்படுத்தி வெள்ளி சோதிக்கப்படுகிறது.",
+                service3Title: "சிறந்த சந்தை விலை",
+                service3Desc: "தற்போதைய சந்தை மதிப்புகளுடன் ஒத்துப்போகும் போட்டி வெள்ளி விகிதங்களை நாங்கள் வழங்குகிறோம்.",
+                service4Title: "நம்பகமானது & பாதுகாப்பானது",
+                service4Desc: "முழுமையான வெளிப்படைத்தன்மையுடன் வெள்ளி வாங்குதல் மற்றும் விற்பனையில் பல ஆண்டுகளின் அனுபவம்.",
+
+                // Services Section
+                servicesSectionTitle: "எங்கள் வெள்ளி சேவைகள்",
+
+                // Service Cards
+                serviceCard1Category: "வெள்ளி வாங்குதல்",
+                serviceCard1Title: "வெள்ளி வாங்குதல்",
+                serviceCard1Desc: "உயர்தர தூய வெள்ளியை சிறந்த சந்தை விலையில் வெளிப்படைத்தன்மையுடன் வாங்கலாம்.",
+                serviceCard1More: "நீங்கள் முதலீட்டிற்காக, நகைகளுக்காக அல்லது தொழில்துறை பயன்பாட்டிற்காக வெள்ளியை வாங்குகிறீர்களா என்பதைப் பொருட்படுத்தாமல், சான்றிதழ் பெற்ற தூய்மை, துல்லியமான எடை மற்றும் நேரடி சந்தை விகிதங்களை அடிப்படையாகக் கொண்ட நம்பகமான விலையை நாங்கள் உறுதி செய்கிறோம்.",
+                serviceCard1Btn: "மேலும் விவரங்களைக் காண்க",
+
+                serviceCard2Category: "வெள்ளி விற்பனை",
+                serviceCard2Title: "வெள்ளி விற்பனை",
+                serviceCard2Desc: "உங்கள் வெள்ளியை உடனடி மதிப்பீட்டுடன் நியாயமான விலையில் பாதுகாப்பாகவும் நம்பிக்கையுடனும் விற்கவும்.",
+                serviceCard2More: "பட்டைகள், நாணயங்கள், நகைகள், பாத்திரங்கள் மற்றும் ஸ்கிராப் வெள்ளி உள்ளிட்ட அனைத்து வகையான வெள்ளியையும் நாங்கள் ஏற்றுக்கொள்கிறோம். எங்கள் நிபுணர்கள் துல்லியமான சோதனை மற்றும் உடனடி தீர்வை வழங்குகிறார்கள்.",
+                serviceCard2Btn: "மேலும் விவரங்களைக் காண்க",
+
+                serviceCard3Category: "உடனடி பணம்",
+                serviceCard3Title: "பழைய வெள்ளிக்கு உடனடி பணம்",
+                serviceCard3Desc: "உங்கள் பழைய அல்லது பயன்படுத்தப்படாத வெள்ளியை சிறந்த விலையில் உடனடி பணமாக மாற்றவும்.",
+                serviceCard3More: "உடைந்த வெள்ளி பொருட்கள், பழைய நகைகள், சேதமடைந்த பாத்திரங்கள் அல்லது ஸ்கிராப் வெள்ளி ஏற்றுக்கொள்ளப்படும். விரைவான சோதனை மற்றும் வெளிப்படையான கணக்கீடுகளுடன் இடத்திலேயே பணம் பெறுங்கள்.",
+                serviceCard3Btn: "மேலும் விவரங்களைக் காண்க",
+
+                serviceCard4Category: "பரிமாற்றம்",
+                serviceCard4Title: "வெள்ளி பரிமாற்றம்",
+                serviceCard4Desc: "உங்கள் பழைய வெள்ளியை புதிய வெள்ளி பொருட்களுடன் பரிமாற்றுவதன் மூலம் மேம்படுத்தவும்.",
+                serviceCard4More: "குறைந்தபட்ச கழிப்புடன் நெகிழ்வான பரிமாற்ற விருப்பங்களை நாங்கள் வழங்குகிறோம், இது உங்கள் பழைய வெள்ளியை புதிதாக வடிவமைக்கப்பட்ட அல்லது முதலீட்டு தர வெள்ளியுடன் மாற்ற உங்களை அனுமதிக்கிறது.",
+                serviceCard4Btn: "மேலும் விவரங்களைக் காண்க",
+
+                serviceCard5Category: "நேரடி விலைகள்",
+                serviceCard5Title: "வெள்ளி விலை ஆலோசனை",
+                serviceCard5Desc: "தற்போதைய வெள்ளி விலைகள் மற்றும் சந்தை போக்குகள் குறித்த வழிகாட்டுதலைப் பெறுங்கள்.",
+                serviceCard5More: "நேரடி வெள்ளி விகிதங்கள், முதலீட்டு ஆலோசனை மற்றும் எதிர்கால விலை நுண்ணறிவுகளை வழங்குவதன் மூலம் வாடிக்கையாளர்கள் தகவலறிந்த முடிவுகளை எடுக்க உதவுகிறோம்.",
+                serviceCard5Btn: "மேலும் விவரங்களைக் காண்க",
+
+                serviceCard6Category: "மொத்த வெள்ளி",
+                serviceCard6Title: "மொத்த & ஸ்கிராப் வெள்ளி வாங்குதல்",
+                serviceCard6Desc: "மொத்த வெள்ளி மற்றும் தொழில்துறை ஸ்கிராப் போட்டி விலையில் வாங்கப்படுகிறது.",
+                serviceCard6More: "தொழிற்சாலைகள், பட்டறைகள் மற்றும் மொத்த வியாபாரிகளுக்கு ஏற்றது. துல்லியமான எடை அளவீடு, தூய்மை சோதனை மற்றும் உடனடி தீர்வு உத்தரவாதம்.",
+                serviceCard6Btn: "மேலும் விவரங்களைக் காண்க",
+
+                // Process Section
+                processTitle: "எங்கள் சேவை செயல்முறை",
+                step1Title: "ஆலோசனை",
+                step1Text: "உங்கள் தேவைகள், விருப்பங்கள் மற்றும் பட்ஜெட்டைப் பற்றி விவாதிக்கிறோம்.",
+                step2Title: "மதிப்பீடு & மதிப்பீடு",
+                step2Text: "உங்கள் வெள்ளி பொருட்களை நாங்கள் மதிப்பீடு செய்து, உங்கள் அங்கீகாரத்திற்கான விரிவான மதிப்பீட்டை வழங்குகிறோம்.",
+                step3Title: "கைவினை",
+                step3Text: "மாஸ்டர் கைவினைஞர்கள் துல்லியமாகவும் விவரங்களுக்கும் கவனம் செலுத்தி உங்கள் துண்டைக் கைவினை செய்கிறார்கள்.",
+                step4Title: "விநியோகம் & கட்டணம்",
+                step4Text: "உங்கள் முடிக்கப்பட்ட துண்டு சான்றிதழுடன் வழங்கப்படுகிறது அல்லது வாங்கிய பொருட்களுக்கு உடனடி கட்டணம்.",
+
+                // CTA Section
+                ctaTitle: "உங்கள் வெள்ளியை மாற்ற தயாரா?",
+                ctaText: "பழைய வெள்ளியை விற்க வேண்டுமா, தனிப்பயன் துண்டுகளை உருவாக்க வேண்டுமா அல்லது குடும்ப வாரிசுகளை மீட்டெடுக்க வேண்டுமா என்பதைப் பொருட்படுத்தாமல், எங்கள் நிபுணர்கள் குழு ஒவ்வொரு கட்டத்திலும் உங்களுக்கு உதவ தயாராக உள்ளது.",
+                ctaBtn: "இப்போதே எங்களை தொடர்பு கொள்ளவும்",
+
+                // Footer
+                footerGetInTouch: "தொடர்பு கொள்ளவும்",
+                footerAddress: "எண்.64 உப்பரா தெரு, கோயம்புத்தூர் - 641001",
+                footerPhone: "78678 59665<br>83109 83412",
+                footerEmail: "sksilverbuyer@gmail.com",
+                footerGST: "<strong>GSTIN:</strong> 33EQAPA2263M2Z2",
+                footerQuickLinks: "விரைவு இணைப்புகள்",
+                footerMiniGallery: "சிறிய கேலரி",
+                footerConsultationTitle: "இலவச ஆலோசனை பெறுக",
+                footerConsultationText: "உங்கள் தொடர்பு விவரங்களைப் பகிர்ந்து கொள்ளுங்கள், எங்கள் உட்புற நிபுணர்கள் வடிவமைப்பு யோசனைகள் & விலை நிர்ணயத்துடன் உங்களைத் தொடர்புகொள்வார்கள்.",
+                footerHome: "முகப்பு",
+                footerServices: "சேவைகள்",
+                footerContact: "தொடர்பு",
+                footerGetQuote: "மேற்கோள் பெறுங்கள்",
+                phonePlaceholder: "உங்கள் தொலைபேசி எண்",
+
+                // Button texts
+                viewMore: "மேலும் விவரங்களைக் காண்க",
+                viewLess: "குறைவாகக் காட்டு"
+            }
+        };
+
+        // ✅ Get language preference from Local Storage
+        let currentLang = localStorage.getItem('skSilversLanguage') || 'en';
+
+        /* ==========================
+           SAFE DOM SELECTORS
+        ========================== */
+        function safeQuery(selector) {
+            const element = document.querySelector(selector);
+            if (!element) {
+                console.warn(`Element not found: ${selector}`);
+            }
+            return element;
+        }
+
+        function safeQueryAll(selector) {
+            const elements = document.querySelectorAll(selector);
+            if (elements.length === 0) {
+                console.warn(`No elements found: ${selector}`);
+            }
+            return elements;
+        }
+
+        /* ==========================
+           DEBUG FUNCTION
+        ========================== */
+        function debugFooter() {
+            console.log("=== FOOTER DEBUG ===");
+
+            const footerIds = [
+                'footerGetInTouch', 'footerAddress', 'footerPhone',
+                'footerEmail', 'footerGST', 'footerQuickLinks',
+                'footerMiniGallery', 'footerConsultationTitle',
+                'footerConsultationText', 'footerHome', 'footerServices',
+                'footerContact', 'footerGetQuote'
+            ];
+
+            footerIds.forEach(id => {
+                const el = document.getElementById(id);
+                console.log(`${id}:`, el ? "✅ Found" : "❌ NOT FOUND");
+                if (el) {
+                    console.log("Current text:", el.innerHTML.substring(0, 50) + '...');
+                }
+            });
+        }
+
+        /* ==========================
+           LANGUAGE TOGGLE FUNCTIONALITY
+        ========================== */
+        function toggleLanguage() {
+            // Toggle between English and Tamil
+            currentLang = currentLang === 'en' ? 'ta' : 'en';
+
+            // Save preference to localStorage
+            localStorage.setItem('skSilversLanguage', currentLang);
+
+            // Apply translations
+            applyTranslations();
+
+            // Update toggle button
+            updateToggleButton();
+
+            // Update label states
+            updateLanguageLabels();
+
+            // Update active card buttons
+            updateActiveCardButtons();
+
+            console.log(`Language changed to: ${currentLang}`);
+        }
+
+        function applyTranslations() {
+            const langData = translations[currentLang];
+
+            console.log(`Applying ${currentLang} translations...`);
+
+            // Helper function to safely update element text
+            function updateElement(id, text) {
+                try {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            element.placeholder = text;
+                        } else {
+                            element.innerHTML = text;
+                        }
+                    } else {
+                        console.warn(`Element ${id} not found`);
+                    }
+                } catch (error) {
+                    console.error(`Error updating ${id}:`, error);
+                }
+            }
+
+            // Navigation
+            updateElement('navHome', langData.navHome);
+            updateElement('navServices', langData.navServices);
+            updateElement('navContact', langData.navContact);
+
+            // Banner
+            updateElement('bannerTag', langData.bannerTag);
+            updateElement('bannerTitle', langData.bannerTitle);
+
+            // Core Services
+            updateElement('coreServicesSubtitle', langData.coreServicesSubtitle);
+            updateElement('coreServicesTitle', langData.coreServicesTitle);
+            updateElement('coreServicesDesc', langData.coreServicesDesc);
+
+            updateElement('service1Title', langData.service1Title);
+            updateElement('service1Desc', langData.service1Desc);
+            updateElement('service2Title', langData.service2Title);
+            updateElement('service2Desc', langData.service2Desc);
+            updateElement('service3Title', langData.service3Title);
+            updateElement('service3Desc', langData.service3Desc);
+            updateElement('service4Title', langData.service4Title);
+            updateElement('service4Desc', langData.service4Desc);
+
+            // Services Section
+            updateElement('servicesSectionTitle', langData.servicesSectionTitle);
+
+            // Service Cards (1-6)
+            for (let i = 1; i <= 6; i++) {
+                updateElement(`serviceCard${i}Category`, langData[`serviceCard${i}Category`]);
+                updateElement(`serviceCard${i}Title`, langData[`serviceCard${i}Title`]);
+                updateElement(`serviceCard${i}Desc`, langData[`serviceCard${i}Desc`]);
+                updateElement(`serviceCard${i}More`, langData[`serviceCard${i}More`]);
+                updateElement(`serviceCard${i}Btn`, langData[`serviceCard${i}Btn`]);
+            }
+
+            // Process Section
+            updateElement('processTitle', langData.processTitle);
+            for (let i = 1; i <= 4; i++) {
+                updateElement(`step${i}Title`, langData[`step${i}Title`]);
+                updateElement(`step${i}Text`, langData[`step${i}Text`]);
+            }
+
+            // CTA Section
+            updateElement('ctaTitle', langData.ctaTitle);
+            updateElement('ctaText', langData.ctaText);
+            updateElement('ctaBtn', langData.ctaBtn);
+
+            // Footer
+            updateElement('footerGetInTouch', langData.footerGetInTouch);
+            updateElement('footerAddress', langData.footerAddress);
+            updateElement('footerPhone', langData.footerPhone);
+            updateElement('footerEmail', langData.footerEmail);
+            updateElement('footerGST', langData.footerGST);
+            updateElement('footerQuickLinks', langData.footerQuickLinks);
+            updateElement('footerMiniGallery', langData.footerMiniGallery);
+            updateElement('footerConsultationTitle', langData.footerConsultationTitle);
+            updateElement('footerConsultationText', langData.footerConsultationText);
+            updateElement('footerHome', langData.footerHome);
+            updateElement('footerServices', langData.footerServices);
+            updateElement('footerContact', langData.footerContact);
+            updateElement('footerGetQuote', langData.footerGetQuote);
+
+            // Update phone input placeholder
+            const phoneInput = document.getElementById('phoneNumber');
+            if (phoneInput) {
+                phoneInput.placeholder = langData.phonePlaceholder || 'Your Phone Number';
+            }
+
+            // Debug
+            debugFooter();
+        }
+
+        function updateToggleButton() {
+            const langToggle = document.getElementById('langToggle');
+            if (langToggle) {
+                langToggle.checked = currentLang === 'ta';
+            }
+        }
+
+        function updateLanguageLabels() {
+            const enLabel = document.getElementById('enLabel');
+            const taLabel = document.getElementById('taLabel');
+
+            if (enLabel && taLabel) {
+                if (currentLang === 'en') {
+                    enLabel.classList.add('active-lang');
+                    enLabel.classList.remove('inactive-lang');
+                    taLabel.classList.add('inactive-lang');
+                    taLabel.classList.remove('active-lang');
+                } else {
+                    taLabel.classList.add('active-lang');
+                    taLabel.classList.remove('inactive-lang');
+                    enLabel.classList.add('inactive-lang');
+                    enLabel.classList.remove('active-lang');
+                }
+            }
+        }
+
+        function updateActiveCardButtons() {
+            const activeCards = document.querySelectorAll('.service-card.active');
+            activeCards.forEach(card => {
+                const buttonSpan = card.querySelector('.service-btn span');
+                if (buttonSpan) {
+                    buttonSpan.textContent = currentLang === 'en' ? 'VIEW LESS' : 'குறைவாகக் காட்டு';
+                }
+            });
+        }
+
+        /* ==========================
+           INITIALIZE LANGUAGE
+        ========================== */
+        function initializeLanguage() {
+            console.log("Initializing language system...");
+
+            // Apply translations based on saved preference
+            applyTranslations();
+            updateToggleButton();
+            updateLanguageLabels();
+
+            // Add event listener to toggle button
+            const langToggle = document.getElementById('langToggle');
+            if (langToggle) {
+                langToggle.addEventListener('change', toggleLanguage);
+                console.log("Language toggle event listener added");
+            }
+
+            // Add test buttons (temporary for debugging)
+            addTestButtons();
+        }
+
+        /* ==========================
+           ADD TEST BUTTONS (DEBUG)
+        ========================== */
+        function addTestButtons() {
+            const testDiv = document.createElement('div');
+        
+            document.body.appendChild(testDiv);
+
+            // Add test functions to window
+            window.forceEnglish = function () {
+                currentLang = 'en';
+                localStorage.setItem('skSilversLanguage', 'en');
+                applyTranslations();
+                updateToggleButton();
+                updateLanguageLabels();
+                alert('Language forced to English');
+            };
+
+            window.forceTamil = function () {
+                currentLang = 'ta';
+                localStorage.setItem('skSilversLanguage', 'ta');
+                applyTranslations();
+                updateToggleButton();
+                updateLanguageLabels();
+                alert('Language forced to Tamil');
+            };
+        }
+
+        // Initialize language on DOM load
+        initializeLanguage();
+
+        /* ==========================
+           MOBILE NAVIGATION TOGGLE
+        ========================== */
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (mobileToggle && navMenu) {
+            mobileToggle.addEventListener('click', function () {
+                navMenu.classList.toggle('active');
+                const icon = this.querySelector('i');
+                if (icon) {
+                    if (navMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        }
+
+        /* ==========================
+           SERVICE CARD EXPAND/COLLAPSE
+        ========================== */
+        window.toggleCard = function (button) {
+            const card = button.closest('.service-card');
+            if (!card) return;
+
+            const isActive = card.classList.contains('active');
+            const span = button.querySelector('span');
+
+            if (isActive) {
+                // Collapse the card
+                card.classList.remove('active');
+                if (span) {
+                    span.textContent = currentLang === 'en' ? 'VIEW MORE DETAILS' : 'மேலும் விவரங்களைக் காண்க';
+                }
+            } else {
+                // Expand the card
+                card.classList.add('active');
+                if (span) {
+                    span.textContent = currentLang === 'en' ? 'VIEW LESS' : 'குறைவாகக் காட்டு';
+                }
+            }
+        };
+
+        /* ==========================
+           IMAGE SLIDER FUNCTIONALITY
+        ========================== */
+        const sliderTrack = safeQuery('.slider-track');
+        const prevBtn = safeQuery('.slider-btn.prev');
+        const nextBtn = safeQuery('.slider-btn.next');
+        const images = safeQueryAll('.slider-track img');
+
+        if (sliderTrack && images.length > 0 && prevBtn && nextBtn) {
+            let currentIndex = 0;
+            const imageWidth = window.innerWidth < 768 ? 220 : 300;
+            const gap = 20;
+            const totalWidth = imageWidth + gap;
+
+            // Clone images for infinite scroll effect
+            const cloneCount = Math.min(4, images.length);
+            for (let i = 0; i < cloneCount; i++) {
+                const clone = images[i].cloneNode(true);
+                sliderTrack.appendChild(clone);
+            }
+
+            function updateSlider() {
+                sliderTrack.style.transform = `translateX(-${currentIndex * totalWidth}px)`;
+            }
+
+            function nextSlide() {
+                currentIndex++;
+                updateSlider();
+
+                // Reset to start for infinite effect
+                if (currentIndex >= images.length) {
+                    setTimeout(() => {
+                        sliderTrack.style.transition = 'none';
+                        currentIndex = 0;
+                        updateSlider();
+                        setTimeout(() => {
+                            sliderTrack.style.transition = 'transform 0.6s ease-in-out';
+                        }, 50);
+                    }, 600);
+                }
+            }
+
+            function prevSlide() {
+                currentIndex--;
+                if (currentIndex < 0) {
+                    currentIndex = images.length - 1;
+                    sliderTrack.style.transition = 'none';
+                    updateSlider();
+                    setTimeout(() => {
+                        sliderTrack.style.transition = 'transform 0.6s ease-in-out';
+                        currentIndex--;
+                        updateSlider();
+                    }, 50);
+                } else {
+                    updateSlider();
+                }
+            }
+
+            // Event listeners
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            // Auto slide every 4 seconds
+            let slideInterval = setInterval(nextSlide, 4000);
+
+            // Pause on hover
+            const sliderContainer = safeQuery('.slider-container');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', () => {
+                    clearInterval(slideInterval);
+                });
+
+                sliderContainer.addEventListener('mouseleave', () => {
+                    slideInterval = setInterval(nextSlide, 4000);
+                });
+            }
+
+            // Touch swipe support for mobile
+            let startX = 0;
+            let endX = 0;
+
+            sliderTrack.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                clearInterval(slideInterval);
+            });
+
+            sliderTrack.addEventListener('touchend', (e) => {
+                endX = e.changedTouches[0].clientX;
+                const diff = startX - endX;
+
+                if (Math.abs(diff) > 50) { // Minimum swipe distance
+                    if (diff > 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                }
+
+                // Restart auto-slide
+                slideInterval = setInterval(nextSlide, 4000);
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', function () {
+                const newWidth = window.innerWidth < 768 ? 220 : 300;
+                updateSlider();
+            });
+        }
+
+        /* ==========================
+           BACK TO TOP BUTTON
+        ========================== */
+        const backToTopBtn = document.getElementById('backToTop');
+
+        if (backToTopBtn) {
+            window.addEventListener('scroll', function () {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        /* ==========================
+           STICKY HEADER ON SCROLL
+        ========================== */
+        const header = document.getElementById('mainHeader');
+
+        if (header) {
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+
+        /* ==========================
+           FOOTER WHATSAPP FORM
+        ========================== */
+        window.openWhatsApp = function (event) {
+            event.preventDefault();
+
+            const phoneInput = document.getElementById('phoneNumber');
+            if (!phoneInput) return;
+
+            const phoneNumber = phoneInput.value.trim();
+
+            // Basic phone number validation
+            if (!phoneNumber || phoneNumber.length !== 10 || !/^\d{10}$/.test(phoneNumber)) {
+                alert(currentLang === 'en' ? 'Please enter a valid 10-digit phone number' : 'சரியான 10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்');
+                return;
+            }
+
+            // WhatsApp message template
+            const message = currentLang === 'en'
+                ? `Hello SK Silvers,\n\nI'm interested in your silver services.\nPlease contact me at: ${phoneNumber}\n\nThank you!`
+                : `வணக்கம் SK Silvers,\n\nஉங்கள் வெள்ளி சேவைகளில் எனக்கு ஆர்வம் உள்ளது.\nதயவுசெய்து என்னை தொடர்பு கொள்ளவும்: ${phoneNumber}\n\nநன்றி!`;
+
+            // WhatsApp API URL
+            const whatsappUrl = `https://wa.me/918310983412?text=${encodeURIComponent(message)}`;
+
+            // Open in new tab
+            window.open(whatsappUrl, '_blank');
+
+            // Clear the form
+            phoneInput.value = '';
+
+            // Show confirmation
+            alert(currentLang === 'en'
+                ? 'Thank you! We will contact you shortly via WhatsApp.'
+                : 'நன்றி! வாட்ஸ்அப்பில் விரைவில் உங்களைத் தொடர்புகொள்வோம்.');
+        };
+
+        /* ==========================
+           SERVICE CARD SEARCH FILTER
+        ========================== */
+        const searchInput = safeQuery('.search-container input');
+        const servicesGrid = document.getElementById('services-grid');
+        const serviceCards = safeQueryAll('.service-card');
+
+        if (searchInput && servicesGrid && serviceCards.length > 0) {
+            searchInput.addEventListener('input', function () {
+                const searchTerm = this.value.toLowerCase().trim();
+                let hasResults = false;
+
+                serviceCards.forEach(card => {
+                    const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
+                    const desc = card.querySelector('.service-content p')?.textContent.toLowerCase() || '';
+                    const category = card.querySelector('.service-category')?.textContent.toLowerCase() || '';
+
+                    if (title.includes(searchTerm) || desc.includes(searchTerm) || category.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        hasResults = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Show/hide no results message
+                const noResults = document.querySelector('.no-results');
+                if (noResults) {
+                    if (!hasResults && searchTerm.length > 0) {
+                        noResults.style.display = 'block';
+                    } else {
+                        noResults.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        /* ==========================
+           CLOSE MOBILE MENU ON LINK CLICK
+        ========================== */
+        const navLinks = safeQueryAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                if (navMenu && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+        /* ==========================
+           PAGE LOAD ANIMATIONS
+        ========================== */
+        window.addEventListener('load', function () {
+            // Add fade-in animation to elements
+            const animatedElements = safeQueryAll('.service-card, .process-step, .service-item');
+            animatedElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100 + (index * 100));
+            });
+
+            // Initialize slider after images load
+            if (sliderTrack) {
+                setTimeout(() => {
+                    sliderTrack.style.transition = 'transform 0.6s ease-in-out';
+                }, 500);
+            }
+        });
+
+        /* ==========================
+           HANDLE SERVICE CARD CLICK OUTSIDE
+        ========================== */
+        document.addEventListener('click', function (event) {
+            const serviceCards = safeQueryAll('.service-card');
+            serviceCards.forEach(card => {
+                if (!card.contains(event.target) && !event.target.closest('.service-btn')) {
+                    card.classList.remove('active');
+                    const buttonSpan = card.querySelector('.service-btn span');
+                    if (buttonSpan) {
+                        buttonSpan.textContent = currentLang === 'en' ? 'VIEW MORE DETAILS' : 'மேலும் விவரங்களைக் காண்க';
+                    }
+                }
+            });
+        });
+
+        /* ==========================
+           ADD NO RESULTS MESSAGE IF NOT EXISTS
+        ========================== */
+        if (!document.querySelector('.no-results')) {
+            const noResultsDiv = document.createElement('div');
+            noResultsDiv.className = 'no-results';
+            noResultsDiv.innerHTML = `
+                <i class="fas fa-search"></i>
+                <h3>${currentLang === 'en' ? 'No services found' : 'சேவைகள் எதுவும் கிடைக்கவில்லை'}</h3>
+                <p>${currentLang === 'en' ? 'Try searching with different keywords' : 'வேறு முக்கிய சொற்களுடன் தேட முயற்சிக்கவும்'}</p>
+            `;
+
+            if (servicesGrid && servicesGrid.parentNode) {
+                servicesGrid.parentNode.insertBefore(noResultsDiv, servicesGrid.nextSibling);
+            }
+        }
+
+        /* ==========================
+           ENHANCE ACCESSIBILITY
+        ========================== */
+        // Add aria-labels to social icons
+        const socialIcons = safeQueryAll('.sticky-social a');
+        socialIcons.forEach(icon => {
+            const title = icon.getAttribute('title');
+            if (title && !icon.getAttribute('aria-label')) {
+                icon.setAttribute('aria-label', title);
+            }
+        });
+
+        // Add keyboard navigation for slider
+        if (prevBtn && nextBtn) {
+            prevBtn.setAttribute('aria-label', 'Previous image');
+            nextBtn.setAttribute('aria-label', 'Next image');
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') {
+                    prevBtn.click();
+                } else if (e.key === 'ArrowRight') {
+                    nextBtn.click();
+                }
+            });
+        }
+
+        // Add skip to content link for screen readers
+        const skipLink = document.createElement('a');
+        skipLink.href = '#mainContent';
+        skipLink.className = 'skip-to-content';
+        skipLink.textContent = 'Skip to main content';
+        skipLink.style.cssText = `
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: white;
+            padding: 8px;
+            z-index: 10000;
+        `;
+        skipLink.addEventListener('focus', function () {
+            this.style.top = '0';
+        });
+        skipLink.addEventListener('blur', function () {
+            this.style.top = '-40px';
+        });
+
+        // Find main content element or create one
+        let mainContent = document.getElementById('mainContent');
+        if (!mainContent) {
+            mainContent = document.querySelector('.page') || document.querySelector('main');
+            if (mainContent) {
+                mainContent.id = 'mainContent';
+                document.body.insertBefore(skipLink, document.body.firstChild);
+            }
+        }
+
+        console.log('SK Silvers Services Page loaded successfully!');
+        console.log('Current language:', currentLang);
+        console.log('Footer elements should now be working properly.');
+
+    }); // End of DOMContentLoaded
+</script>
+</body>
+
+</html>

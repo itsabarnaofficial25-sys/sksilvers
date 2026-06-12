@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SK Silvers - Premium Silver Buyer & Seller</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header id="mainHeader">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-highlight">SK</span>
+                <span class="logo-text">Silver Buyer & Seller</span>
+            </a>
+
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav>
+                <ul id="navMenu">
+                    <!-- ✅ Add IDs to all navigation links -->
+                    <li><a href="index.html" class="nav-active" id="navHome">Home</a></li>
+                    <li><a href="services.html" id="navServices">Services</a></li>
+                    <li><a href="contact.html" id="navContact">Contact</a></li>
+
+                    <!-- Toggle Button -->
+                    <div class="lang-toggle">
+                        <span id="enLabel">English</span>
+                        <label class="switch">
+                            <input type="checkbox" id="langToggle">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="taLabel">தமிழ்</span>
+                    </div>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Image Carousel -->
+    <div class="carousel-container">
+        <div class="carousel" id="carousel">
+            <div class="carousel-slide">
+                <img src="./images/c1.png" alt="Silver Jewelry Collection">
+                <div class="carousel-overlay">
+                    <h2 id="carouselTitle1">Exquisite Silver Jewelry</h2>
+                    <p id="carouselText1">Discover our handcrafted collection of silver necklaces, rings, and bracelets
+                        that blend traditional craftsmanship with contemporary design.</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="./images/c2.jpeg" alt="Silverware Artistry">
+                <div class="carousel-overlay">
+                    <h2 id="carouselTitle2">Artisanal Silverware</h2>
+                    <p id="carouselText2">Elevate your dining experience with our premium silver cutlery and serving
+                        pieces, each piece a testament to meticulous craftsmanship.</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="./images/c3.jpg" alt="Silver Restoration">
+                <div class="carousel-overlay">
+                    <h2 id="carouselTitle3">Silver Restoration Services</h2>
+                    <p id="carouselText3">Breathing new life into heirloom silver pieces with our expert restoration
+                        and polishing services that honor their original beauty.</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="./images/c4.jpg" alt="Custom Silver Designs">
+                <div class="carousel-overlay">
+                    <h2 id="carouselTitle4">Custom Silver Creations</h2>
+                    <p id="carouselText4">Transform your vision into reality with our bespoke silver design service,
+                        creating unique pieces that tell your personal story.</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="./images/c5.png" alt="Silver Gift Items">
+                <div class="carousel-overlay">
+                    <h2 id="carouselTitle5">Elegant Silver Gifts</h2>
+                    <p id="carouselText5">Find the perfect silver gift for any occasion, from corporate awards to
+                        wedding presents, each piece elegantly packaged.</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-btn prev-btn" id="prevBtn">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn next-btn" id="nextBtn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="carousel-indicators" id="carouselIndicators">
+            <div class="indicator active" data-index="0"></div>
+            <div class="indicator" data-index="1"></div>
+            <div class="indicator" data-index="2"></div>
+            <div class="indicator" data-index="3"></div>
+            <div class="indicator" data-index="4"></div>
+        </div>
+    </div>
+
+    <!-- Welcome Text -->
+    <div class="welcome-text">
+        <h1 id="welcomeHeading">
+            <span class="black">Welcome to</span><span class="grey"> SK Silvers Buyer and Seller </span>
+        </h1>
+    </div>
+
+    <section class="grid-section">
+        <div class="bg-cell">
+            <div class="left-box">
+                <div class="content">
+                    <p id="welcomeText">
+                        "At SK Silvers, we specialize in buying and selling old silver while also providing premium
+                        silver products with quality, elegance, and reliability.
+                        From evaluating and purchasing old silver at the best market prices to offering handcrafted
+                        jewelry and elegant home décor items, we ensure every piece reflects excellence and
+                        craftsmanship.
+                        Whether you are selling old silver, buying new designs, gifting, or adding to your personal
+                        collection, SK Silvers is committed to delivering trust, sophistication, and lasting beauty."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Home Page Content -->
+    <section class="page">
+        <div class="container">
+            <div class="page-title">
+                <h2 id="homeTitle">Why Choose SK Silvers Buyer & Seller</h2>
+            </div>
+
+            <div class="features">
+
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3 id="feature1Title">
+                        <strong>Handcrafted Excellence</strong>
+                    </h3>
+                    <p id="feature1Text">
+                        Each silver piece is meticulously handcrafted by skilled artisans, ensuring superior quality,
+                        durability,
+                        and fine detailing that truly stand apart.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 id="feature2Title">
+                        <strong>925 Certified Sterling Silver</strong>
+                    </h3>
+                    <p id="feature2Text">
+                        We deal exclusively in premium 925 certified sterling silver, guaranteeing purity, authenticity,
+                        and complete transparency in every transaction.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3 id="feature3Title">
+                        <strong>Silver Buying & Selling</strong>
+                    </h3>
+                    <p id="feature3Text">
+                        We specialize in both silver buying and selling services, offering trusted solutions for
+                        individuals,
+                        businesses, and bulk silver traders.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3 id="feature4Title">
+                        <strong>Best Market Prices</strong>
+                    </h3>
+                    <p id="feature4Text">
+                        Our prices are based on real-time market rates, ensuring sellers receive the highest value and
+                        buyers get
+                        silver at fair, competitive prices.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 id="feature5Title">
+                        <strong>Instant Silver Valuation & Cash</strong>
+                    </h3>
+                    <p id="feature5Text">
+                        Get your silver evaluated instantly by experts and receive immediate cash or payment without
+                        delays
+                        or hidden deductions.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 id="feature6Title">
+                        <strong>Safe & Secure Transactions</strong>
+                    </h3>
+                    <p id="feature6Text">
+                        All silver transactions are conducted with complete security, accurate weighing, transparent
+                        billing,
+                        and fast, reliable payments.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Updated Gallery Section -->
+    <div class="gallery-section">
+        <div class="container">
+            <div class="gallery-title">
+                <h2 id="galleryTitle">Our Silver Collection</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="./images/g1.avif" alt="Silver Jewelry">
+
+                </div>
+
+                <div class="gallery-item">
+                    <img src="./images/silver.jpeg" alt="Silverware Collection">
+
+                </div>
+
+                <div class="gallery-item">
+                    <img src="./images/g2.jfif" alt="Silver Restoration">
+
+                </div>
+
+                <div class="gallery-item">
+                    <img src="./images/g3.jfif" alt="Silver Rings">
+
+                </div>
+
+                <div class="gallery-item">
+                    <img src="./images/g4.webp" alt="Silver Bracelets">
+
+                </div>
+
+                <div class="gallery-item">
+                    <img src="./images/g5.jfif" alt="Silver Candle Holders">
+
+                </div>
+
+                <div class="gallery-item">
+                    <img src="./images/g6.jpg" alt="Silver Photo Frames">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g7.webp" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g8.jfif" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g9.jpeg" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g10.jpeg" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g11.jfif" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g12.jpg" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g13.jpg" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g14.jpg" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g15.jfif" alt="Silver Vases">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="./images/g16.webp" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g17.jpeg" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g18.jfif" alt="Silver Vases">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/g19.jpg" alt="Silver Vases">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-title">
+                <h2 id="faqTitle">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" id="faqQ1">
+                        <span>1. What are the factors I should consider before selling my gold jewellery?
+                        </span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faqA1">
+                        <p>Before selling your gold jewellery, you must consider factors like the purity of the gold,
+                            the current price of the gold, the credibility of the jeweller, etc.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" id="faqQ2">
+                        <span></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faqA2">
+                        <p>Yes, we specialize in custom silver designs. You can work directly with our master artisans
+                            to create unique pieces that match your vision, whether it's jewelry, silverware, or
+                            decorative items.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" id="faqQ3">
+                        <span>How do I maintain and clean my silver items?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faqA3">
+                        <p>We recommend using a soft silver polishing cloth for regular maintenance. Avoid exposure to
+                            harsh chemicals and store in anti-tarnish bags. We also offer professional cleaning and
+                            restoration services.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" id="faqQ4">
+                        <span>What is your shipping and return policy?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faqA4">
+                        <p>We offer free shipping on orders above ₹5000. Delivery takes 5-7 business days. Returns are
+                            accepted within 15 days of delivery for unused items in original packaging. Custom orders
+                            are non-returnable.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" id="faqQ5">
+                        <span>Do you buy old or antique silver items?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faqA5">
+                        <p>Yes, we purchase old, antique, and unused silver items. We evaluate based on purity, weight,
+                            and condition. We also offer restoration services if you prefer to keep your heirloom
+                            pieces.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="25">0</div>
+                    <div class="stat-text" id="stat1Text">Years of Excellence</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-number" data-count="250">0</div>
+                    <div class="stat-text" id="stat2Text">Happy Clients</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-text" id="stat3Text">Pieces Created</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-number" data-count="10">0</div>
+                    <div class="stat-text" id="stat4Text">No of Employee</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Updated Testimonials Section with Slider -->
+    <div class="testimonials">
+        <div class="container">
+            <div class="testimonial-title">
+                <h2 id="testimonialsTitle">Customer Reviews</h2>
+            </div>
+
+            <div class="testimonial-slider-container">
+                <div class="testimonial-slider" id="testimonialSlider">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text" id="testimonial1Text">
+                                Dear Review Readers this is the place you wanna buy your gold...the ambiance is great if
+                                go their you don`t come back without buying something in jewellery because they have
+                                beautiful designs and new type design in their jewellery and I have seen enough design
+                                in their jewellery and saying again go their and get the best deal out the other you
+                                will not get disappointment...so Go Buy some great gold
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+
+                            <div class="testimonial-author">
+                                <div class="author-info">
+                                    <h4 id="testimonial1Name">Gokul</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text" id="testimonial2Text">
+                                Good service and honest dealing.
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+
+                            <div class="testimonial-author">
+
+                                <div class="author-info">
+                                    <h4 id="testimonial2Name">Saran</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text" id="testimonial3Text">
+                                Awesome shop 🤩 with transparent rates and friendly staff.
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+
+                            <div class="testimonial-author">
+
+                                <div class="author-info">
+                                    <h4 id="testimonial3Name">Praveen</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text" id="testimonial4Text">
+                                A very trustworthy place to sell old silver jewelry. The weight, purity, and price were
+                                all calculated with complete transparency. I received a good price at the current market
+                                rate. The service was extremely honest.
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-info">
+                                    <h4 id="testimonial4Name">Abubakkar</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-controls">
+                    <button class="slider-btn prev-slide-btn" id="prevSlideBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="slider-dots" id="sliderDots">
+                        <div class="slider-dot" data-slide="0"></div>
+                        <div class="slider-dot" data-slide="1"></div>
+                        <div class="slider-dot" data-slide="2"></div>
+                        <div class="slider-dot" data-slide="3"></div>
+
+                    </div>
+                    <button class="slider-btn next-slide-btn" id="nextSlideBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Rounded Sticky Social Icons -->
+    <div class="sticky-social rounded">
+        <a href="tel:+9183109 83412" class="call" title="Call Us">
+            <i class="fas fa-phone"></i>
+        </a>
+
+        <a href="https://wa.me/7867859665" target="_blank" class="whatsapp" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <a href="https://www.instagram.com/sksilverbuyer/?hl=en" target="_blank" class="instagram" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://www.facebook.com/profile.php?id=61587122295375" target="_blank" class="facebook"
+            title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Get In Touch -->
+            <div class="footer-box">
+                <h3 id="footerGetInTouch">Get In Touch</h3>
+                <ul class="footer-contact">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="footerAddress">No.64 Uppara Street, Coimbatore - 641001</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span id="footerPhone">78678 59665<br>83109 83412</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span id="footerEmail">sksilverbuyer@gmail.com</span>
+                    </li>
+                    <li class="gst-line">
+                        <i class="fas fa-file-invoice"></i>
+                        <span id="footerGST"><strong>GSTIN:</strong> 33EQAPA2263M2Z2</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-box">
+                <h3 id="footerQuickLinks">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html" id="footerHome">› Home</a></li>
+                    <li><a href="services.html" id="footerServices">› Services</a></li>
+                    <li><a href="contact.html" id="footerContact">› Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Mini Gallery -->
+            <div class="footer-box">
+                <h3 id="footerMiniGallery">Mini Gallery</h3>
+                <div class="footer-gallery">
+                    <img src="./images/f1.webp" alt="Silver Item 1">
+                    <img src="./images/f2.jpeg" alt="Silver Item 2">
+                    <img src="./images/f3.jfif" alt="Silver Item 3">
+                    <img src="./images/f4.webp" alt="Silver Item 4">
+                    <img src="./images/f5.webp" alt="Silver Item 5">
+                    <img src="./images/f6.jpg" alt="Silver Item 6">
+                </div>
+            </div>
+
+            <!-- Consultation -->
+            <div class="footer-box">
+                <h3 id="footerConsultationTitle">Get Free Consultation</h3>
+                <p id="footerConsultationText">
+                    Share your contact details and our interior experts
+                    will call you with design ideas & pricing.
+                </p>
+                <form class="footer-form" onsubmit="openWhatsApp(event)">
+                    <input type="tel" id="phoneNumber" placeholder="Your Phone Number" required maxlength="10"
+                        pattern="[0-9]{10}" inputmode="numeric"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);">
+
+                    <button type="submit" id="footerGetQuote">Get Quote</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 SK Silver Buyer and Seller. All Rights Reserved.
+            <br>
+            Designed by <strong>Rohil Technology</strong>
+        </div>
+
+    </footer>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Set current year in footer (if element exists)
+            const currentYearElement = document.getElementById('currentYear');
+            if (currentYearElement) {
+                currentYearElement.textContent = new Date().getFullYear();
+            }
+
+            // Language data
+            const translations = {
+                en: {
+                    // Navigation
+                    home: "Home",
+                    services: "Services",
+                    contact: "Contact",
+                    currentLang: "English",
+
+                    // Welcome Section
+                    welcomeHeading: "Welcome to <strong>SK Silvers</strong> Buyer and Seller",
+                    welcomeText: '"At <strong>SK Silvers</strong>, we offer <strong>premium silver products</strong> with quality, elegance, and reliability. <strong>Trusted as a one-stop destination</strong> for buying and selling old silver, we provide customers with <strong>transparent valuation</strong> and <strong>honest service</strong>. From handcrafted jewelry to stylish home décor items, every piece is created to reflect <strong>excellence</strong> and <strong>superior craftsmanship</strong>. Whether for gifting or personal use, <strong>SK Silvers</strong> is committed to adding <strong>sophistication</strong> and <strong>lasting beauty</strong> to your collection."',
+
+                    // Carousel
+                    carouselTitle1: "<strong>Exquisite Silver Jewelry</strong>",
+                    carouselText1: "Discover our <strong>handcrafted collection</strong> of silver necklaces, rings, and bracelets that blend traditional craftsmanship with contemporary design.",
+                    carouselTitle2: "<strong>Artisanal Silverware</strong>",
+                    carouselText2: "Elevate your dining experience with our <strong>premium silver cutlery</strong> and serving pieces, each piece a testament to <strong>meticulous craftsmanship</strong>.",
+                    carouselTitle3: "<strong>Silver Restoration Services</strong>",
+                    carouselText3: "Breathing new life into <strong>heirloom silver pieces</strong> with our <strong>expert restoration</strong> and polishing services that honor their original beauty.",
+                    carouselTitle4: "<strong>Custom Silver Creations</strong>",
+                    carouselText4: "Transform your vision into reality with our <strong>bespoke silver design service</strong>, creating unique pieces that tell your personal story.",
+                    carouselTitle5: "<strong>Elegant Silver Gifts</strong>",
+                    carouselText5: "Find the <strong>perfect silver gift</strong> for any occasion, from corporate awards to wedding presents, each piece <strong>elegantly packaged</strong>.",
+
+                    // Home Page
+                    homeTitle: "Why Choose SK Silvers Buyer & Seller",
+
+                    feature1Title: "<strong>Handcrafted Excellence</strong>",
+                    feature1Text: "Each silver piece is meticulously handcrafted by skilled artisans, ensuring superior quality, durability, and fine detailing that truly stand apart.",
+
+                    feature2Title: "<strong>925 Certified Sterling Silver</strong>",
+                    feature2Text: "We deal exclusively in premium 925 certified sterling silver, guaranteeing purity, authenticity, and complete transparency in every transaction.",
+
+                    feature3Title: "<strong>Silver Buying & Selling</strong>",
+                    feature3Text: "We specialize in both silver buying and selling services, offering trusted solutions for individuals, businesses, and bulk silver traders.",
+
+                    feature4Title: "<strong>Best Market Prices</strong>",
+                    feature4Text: "Our prices are based on real-time market rates, ensuring sellers receive the highest value and buyers get silver at fair, competitive prices.",
+
+                    feature5Title: "<strong>Instant Silver Valuation & Cash</strong>",
+                    feature5Text: "Get your silver evaluated instantly by experts and receive immediate cash or payment without delays or hidden deductions.",
+
+                    feature6Title: "<strong>Safe & Secure Transactions</strong>",
+                    feature6Text: "All silver transactions are conducted with complete security, accurate weighing, transparent billing, and fast, reliable payments.",
+
+                    // Gallery
+                    galleryTitle: "Our <strong>Silver Collection</strong>",
+
+                    // FAQ
+                    faqTitle: "Frequently Asked Questions",
+                    faqQ1: "What is the purity of your silver products?",
+                    faqA1: "All our silver products are made from 925 sterling silver, which means they contain 92.5% pure silver and 7.5% other metals for durability. Each piece comes with a <strong>certificate of authenticity.",
+                    faqQ2: "Do you offer custom design services?",
+                    faqA2: "Yes, we specialize in custom silver designs. You can work directly with our master artisans to create unique pieces that match your vision, whether it's jewelry, silverware, or decorative items.",
+                    faqQ3: "How do I maintain and clean my silver items?",
+                    faqA3: "We recommend using a soft silver polishing cloth for regular maintenance. Avoid exposure to harsh chemicals and store in anti-tarnish bags. We also offer professional cleaning and restoration services</strong>.",
+                    faqQ4: "What is your shipping and return policy?",
+                    faqA4: "We offer free shipping on orders above ₹5000. Delivery takes 5-7 business days. Returns are accepted within <strong>15 days of delivery for unused items in original packaging. Custom orders are non-returnable</strong>.",
+                    faqQ5: "Do you buy old or antique silver items?",
+                    faqA5: "Yes, we purchase old, antique, and unused silver items. We evaluate based on purity, weight, and condition. We also offer restoration services if you prefer to keep your heirloom pieces.",
+
+                    // Stats
+                    stat1Text: "<strong>Years of Excellence</strong>",
+                    stat2Text: "<strong>Happy Clients</strong>",
+                    stat3Text: "<strong>Pieces Created</strong>",
+                    stat4Text: "<strong>Master Artisans</strong>",
+
+                    // Testimonials
+                    testimonialsTitle: "<strong>Customer Reviews</strong>",
+                    testimonial1Text: "Dear Review Readers this is the place you wanna buy your silver...the <strong>ambiance is great</strong> if you go there you don't come back without buying something in jewellery because they have <strong>beautiful designs</strong> and new type design in their jewellery and I have seen enough design in their jewellery and saying again go there and get the <strong>best deal</strong> you will not get disappointment...so Go Buy some great silver",
+                    testimonial1Name: "<strong>Gokul</strong>",
+                    testimonial2Text: "<strong>Good service and honest dealing.</strong>",
+                    testimonial2Name: "<strong>Saran</strong>",
+                    testimonial3Text: "<strong>Awesome shop 🤩 with transparent rates and friendly staff.</strong>",
+                    testimonial3Name: "<strong>Praveen</strong>",
+                    testimonial4Text: "<strong>A very trustworthy place to sell old silver jewelry. The weight, purity, and price were all calculated with complete transparency. I received a good price at the current market rate. The service was extremely honest.</strong>",
+                    testimonial4Name: "<strong>Abubakkar</strong>",
+
+                    // Footer
+                    footerGetInTouch: "Get In Touch",
+                    footerAddress: "No.64 Uppara Street, Coimbatore - 641001",
+                    footerPhone: "78678 59665<br>83109 83412",
+                    footerEmail: "sksilverbuyer@gmail.com",
+                    footerGST: "<strong>GSTIN:</strong> 33EQAPA2263M2Z2",
+                    footerQuickLinks: "Quick Links",
+                    footerMiniGallery: "Mini Gallery",
+                    footerConsultationTitle: "Get Free Consultation",
+                    footerConsultationText: "Share your contact details and our interior experts will call you with design ideas & pricing.",
+                    footerHome: "Home",
+                    footerServices: "Services",
+                    footerContact: "Contact",
+                    footerGetQuote: "Get Quote",
+
+                    // Button texts
+                    viewMore: "VIEW MORE DETAILS",
+                    viewLess: "VIEW LESS",
+
+                },
+                ta: {
+                    // Navigation
+                    home: "முகப்பு",
+                    services: "சேவைகள்",
+                    contact: "தொடர்புக்கு",
+                    currentLang: "தமிழ்",
+
+                    // Welcome Section
+                    welcomeHeading: "<strong>SK சில்வர்ஸ்</strong> வாங்குபவர் மற்றும் விற்பனையாளருக்கு வரவேற்கிறோம்",
+                    welcomeText: '"<strong>SK சில்வர்ஸில்</strong>, தரம், நேர்த்தி மற்றும் நம்பகத்தன்மையுடன் <strong>பிரீமியம் வெள்ளிப் பொருட்களை</strong> வழங்குகிறோம். <strong>பழைய வெள்ளி வாங்கவும் விற்கவும் நம்பகமான ஒரே நிறுவனம்</strong> என்ற நம்பிக்கையுடன், வாடிக்கையாளர்களுக்கு <strong>வெளிப்படையான மதிப்பீடும்</strong> <strong>நேர்மையான சேவையும்</strong> வழங்குகிறோம். கைவினை நகைகள் முதல் வீட்டு அலங்காரப் பொருட்கள் வரை, ஒவ்வொரு துண்டும் <strong>சிறப்பையும் உயர்தர கைவினைத் திறனையும்</strong> பிரதிபலிக்கும் வகையில் தயாரிக்கப்படுகிறது. பரிசளிப்பதற்காகவோ அல்லது தனிப்பட்ட பயன்பாட்டிற்காகவோ இருந்தாலும், உங்கள் சேகரிப்புக்கு <strong>நாகரிகம் மற்றும் நிலைத்த அழகை</strong> சேர்ப்பதில் <strong>SK சில்வர்ஸ்</strong> உறுதிபூண்டுள்ளது."',
+
+                    // Carousel
+                    carouselTitle1: "<strong>அழகிய வெள்ளி நகைகள்</strong>",
+                    carouselText1: "<strong>கைவினைத் தொகுப்பைக்</strong> கண்டறியவும், பாரம்பரிய கைவினைத் திறனையும் சமகால வடிவமைப்பையும் இணைக்கும் எங்கள் கைவினை வெள்ளி நெக்லஸ்கள், மோதிரங்கள் மற்றும் பிரேஸ்லெட்டுகள்.",
+                    carouselTitle2: "<strong>கைவினை வெள்ளிப் பாத்திரங்கள்</strong>",
+                    carouselText2: "எங்கள் <strong>பிரீமியம் வெள்ளி பாத்திரங்கள்</strong> மற்றும் பரிமாறும் துண்டுகளுடன் உங்கள் உணவு அனுபவத்தை உயர்த்தவும், ஒவ்வொரு துண்டும் <strong>கவனமான கைவினைத் திறனுக்கு</strong> சான்றாக உள்ளது.",
+                    carouselTitle3: "<strong>வெள்ளி மீட்பு சேவைகள்</strong>",
+                    carouselText3: "எங்கள் <strong>நிபுணர் மீட்பு</strong> மற்றும் மெருகேற்றும் சேவைகளுடன் <strong>பாரம்பரிய வெள்ளித் துண்டுகளுக்கு</strong> புதிய உயிர் கொடுங்கள், அவற்றின் அசல் அழகை கௌரவிக்கிறது.",
+                    carouselTitle4: "<strong>தனிப்பயன் வெள்ளி படைப்புகள்</strong>",
+                    carouselText4: "உங்கள் பார்வையை உண்மையாக மாற்ற எங்கள் <strong>தனிப்பயன் வெள்ளி வடிவமைப்பு சேவையுடன்</strong>, உங்கள் தனிப்பட்ட கதையைச் சொல்லும் தனித்துவமான துண்டுகளை உருவாக்கவும்.",
+                    carouselTitle5: "<strong>நேர்த்தியான வெள்ளி பரிசுகள்</strong>",
+                    carouselText5: "கார்ப்பரேட் விருதுகள் முதல் திருமண பரிசுகள் வரை, எந்த சந்தர்ப்பத்திற்கும் <strong>சரியான வெள்ளி பரிசைக்</strong> கண்டறியவும், ஒவ்வொரு துண்டும் <strong>நேர்த்தியாக பேக்கேஜ் செய்யப்பட்டுள்ளது.</strong>",
+
+                    // Home Page (Tamil)
+                    homeTitle: "ஏன் SK சில்வர்ஸ் வாங்குபவர் & விற்குபவர் தேர்வு செய்ய வேண்டும்",
+
+                    feature1Title: "கைவினை சிறப்பு",
+                    feature1Text: "ஒவ்வொரு வெள்ளி பொருளும் எங்கள் திறமையான கைவினைஞர்களால் மிகுந்த கவனத்துடன் உருவாக்கப்படுகிறது. இது உயர்ந்த தரம், நீடித்த தன்மை மற்றும் சிறந்த வேலைப்பாட்டை உறுதி செய்கிறது.",
+
+                    feature2Title: "925 சான்றளிக்கப்பட்ட ஸ்டெர்லிங் வெள்ளி",
+                    feature2Text: "நாங்கள் தூய்மை மற்றும் தரத்திற்கு சான்றளிக்கப்பட்ட பிரீமியம் 925 ஸ்டெர்லிங் வெள்ளியிலேயே வாங்கல் மற்றும் விற்பனை செய்கிறோம்.",
+
+                    feature3Title: "வெள்ளி வாங்கல் & விற்பனை",
+                    feature3Text: "தனிநபர்கள், வியாபாரிகள் மற்றும் மொத்த விற்பனையாளர்களுக்கான நம்பகமான வெள்ளி வாங்கல் மற்றும் விற்பனை சேவைகளை நாங்கள் வழங்குகிறோம்.",
+
+                    feature4Title: "சிறந்த சந்தை விலை",
+                    feature4Text: "தற்போதைய சந்தை விலையை அடிப்படையாக கொண்டு, விற்பவர்களுக்கு அதிக மதிப்பும், வாங்குவோருக்கு நியாயமான விலையும் உறுதி செய்யப்படுகிறது.",
+
+                    feature5Title: "உடனடி வெள்ளி மதிப்பீடு & பணம்",
+                    feature5Text: "எங்கள் நிபுணர்கள் உடனடியாக வெள்ளியை மதிப்பீடு செய்து, தாமதமின்றி உடனடி பணம் அல்லது செலுத்தலை வழங்குகின்றனர்.",
+
+                    feature6Title: "பாதுகாப்பான & நம்பகமான பரிவர்த்தனை",
+                    feature6Text: "அனைத்து வெள்ளி பரிவர்த்தனைகளும் பாதுகாப்பாக, துல்லியமான எடையீடு, தெளிவான கணக்கீடு மற்றும் விரைவான பணப்பரிவர்த்தனையுடன் நடைபெறுகின்றன.",
+
+                    // Gallery
+                    galleryTitle: "எங்கள் வெள்ளி தொகுப்பு",
+
+                    // FAQ
+                    faqTitle: "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+                    faqQ1: "உங்கள் வெள்ளிப் பொருட்களின் தூய்மை என்ன?",
+                    faqA1: "எங்கள் அனைத்து வெள்ளிப் பொருட்களும் 925 ஸ்டெர்லிங் வெள்ளியில் தயாரிக்கப்படுகின்றன, அதாவது அவை 92.5% தூய வெள்ளி மற்றும் 7.5% பிற உலோகங்களைக் கொண்டிருக்கின்றன. ஒவ்வொரு துண்டும் உண்மைத்தன்மை சான்றிதழுடன் வருகிறது.",
+                    faqQ2: "நீங்கள் தனிப்பயன் வடிவமைப்பு சேவைகளை வழங்குகிறீர்களா?",
+                    faqA2: "ஆம், நாங்கள் தனிப்பயன் வெள்ளி வடிவமைப்புகளில் நிபுணத்துவம் பெற்றுள்ளோம். நகைகள், வெள்ளிப் பாத்திரங்கள் அல்லது அலங்காரப் பொருட்கள் என்பதைப் பொருட்படுத்தாமல், உங்கள் பார்வையுடன் பொருந்தக்கூடிய தனித்துவமான துண்டுகளை உருவாக்க எங்கள் மாஸ்டர் கைவினைஞர்களுடன் நேரடியாக வேலை செய்யலாம்.",
+                    faqQ3: "என் வெள்ளிப் பொருட்களை எவ்வாறு பராமரித்து சுத்தம் செய்வது?",
+                    faqA3: "வழக்கமான பராமரிப்பிற்கு மென்மையான வெள்ளி மெருகேற்றும் துணியை பயன்படுத்த பரிந்துரைக்கிறோம். கடுமையான ரசாயனங்களுக்கு வெளிப்படுவதைத் தவிர்க்கவும் மற்றும் துரு படியாத பைகளில் சேமிக்கவும். தொழில்முறை சுத்தம் மற்றும் மீட்பு சேவைகளையும் நாங்கள் வழங்குகிறோம்.",
+                    faqQ4: "உங்கள் ஷிப்பிங் மற்றும் திரும்பப் பெறும் கொள்கை என்ன?",
+                    faqA4: "₹5000 க்கு மேல் உள்ள ஆர்டர்களுக்கு இலவச ஷிப்பிங் வழங்குகிறோம். டெலிவரி 5-7 வணிக நாட்கள் எடுக்கும். 15 நாட்களுக்குள் திரும்ப பெறுதல் ஏற்றுக்கொள்ளப்படும். தனிப்பயன் ஆர்டர்களை திருப்பி அனுப்ப முடியாது.",
+                    faqQ5: "நீங்கள் பழைய அல்லது பழங்கால வெள்ளிப் பொருட்களை வாங்குகிறீர்களா?",
+                    faqA5: "ஆம், நாங்கள் பழைய, பழங்கால மற்றும் பயன்படுத்தப்படாத வெள்ளிப் பொருட்களை வாங்குகிறோம். தூய்மை, எடை மற்றும் நிலை ஆகியவற்றின் அடிப்படையில் மதிப்பீடு செய்கிறோம். உங்கள் பாரம்பரியத் துண்டுகளை வைத்திருக்க விரும்பினால், மீட்பு சேவைகளையும் வழங்குகிறோம்.",
+
+                    // Stats
+                    stat1Text: "<strong>சிறப்பான ஆண்டுகள்</strong>",
+                    stat2Text: "<strong>மகிழ்ச்சியான வாடிக்கையாளர்கள்</strong>",
+                    stat3Text: "<strong>துண்டுகள் உருவாக்கப்பட்டன</strong>",
+                    stat4Text: "<strong>பணியாளர்களின் எண்ணிக்கை</strong>",
+
+                    // Testimonials
+                    testimonial1Text: "மதிப்பிற்குரிய விமர்சன வாசகர்களே, வெள்ளி வாங்க நீங்கள் தேட வேண்டிய சரியான இடம் இதுதான். இங்குள்ள <strong>சூழல் மிகவும் அருமை</strong>. ஒருமுறை சென்றால், நகை வாங்காமல் திரும்ப முடியாது; ஏனெனில் இங்கே <strong>அழகான வடிவமைப்புகள்</strong> மற்றும் புதிய வகை டிசைன் கொண்ட வெள்ளி நகைகள் உள்ளன. அவர்களின் நகைகளில் பல வடிவங்களை நான் பார்த்திருக்கிறேன். மீண்டும் சொல்கிறேன், அங்கு சென்று <strong>சிறந்த விலையை</strong> பெற்றுக் கொள்ளுங்கள். நீங்கள் ஏமாற்றமடையவே மாட்டீர்கள். ஆகவே, சிறந்த வெள்ளியை வாங்கச் செல்லுங்கள்.",
+                    testimonial1Name: "<strong>கோகுல்</strong>",
+                    testimonial2Text: "நல்ல நல்ல சேவை மற்றும் நேர்மையான அணுகுமுறை. மற்றும் நேர்மையான அணுகுமுறை.",
+                    testimonial2Name: "<strong>சரண்</strong>",
+                    testimonial3Text: "அருமையான கடை 🤩 — வெளிப்படையான விலைகள் மற்றும் நட்பான பணியாளர்கள்.",
+                    testimonial3Name: "<strong>பிரவீன்</strong>",
+                    testimonial4Text: "பழைய வெள்ளி நகைகளை விற்க மிகவும் நம்பகமான இடம். எடை, தூய்மை, விலை அனைத்தும் முழு வெளிப்படைத்தன்மையுடன் கணக்கிட்டார்கள். மார்க்கெட் ரேட்டில் நல்ல விலை கிடைத்தது. சேவை மிக நேர்மையானது.",
+                    testimonial4Name: "<strong>அபுபக்கர்</strong>",
+
+                    // Footer
+                    footerGetInTouch: "தொடர்பு கொள்ளவும்",
+                    footerAddress: "எண்.64 உப்பரா தெரு, கோயம்புத்தூர் - 641001",
+                    footerPhone: "78678 59665<br>83109 83412",
+                    footerEmail: "sksilverbuyer@gmail.com",
+                    footerGST: "<strong>GSTIN:</strong> 33EQAPA2263M2Z2",
+                    footerQuickLinks: "விரைவு இணைப்புகள்",
+                    footerMiniGallery: "சிறிய கேலரி",
+                    footerConsultationTitle: "இலவச ஆலோசனை பெறுக",
+                    footerConsultationText: "உங்கள் தொடர்பு விவரங்களைப் பகிர்ந்து கொள்ளுங்கள், எங்கள் உட்புற நிபுணர்கள் வடிவமைப்பு யோசனைகள் & விலை நிர்ணயத்துடன் உங்களைத் தொடர்புகொள்வார்கள்.",
+                    footerHome: "முகப்பு",
+                    footerServices: "சேவைகள்",
+                    footerContact: "தொடர்புக்கு",
+                    footerGetQuote: "மேற்கோள் பெறுங்கள்",
+
+                    // Tamil
+                    viewMoreTa: "மேலும் விவரங்கள் பார்க்க",
+                    viewLessTa: "குறைவாக பார்க்க",
+
+                }
+            };
+
+            // ✅ Local Storage-ல் இருந்து மொழி preference ஐப் பெறவும்
+            let currentLang = localStorage.getItem('skSilversLanguage') || 'en';
+
+            // DOM Elements
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+            const langToggle = document.getElementById('langToggle');
+            const mainHeader = document.getElementById('mainHeader');
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const backToTopBtn = document.getElementById('backToTop');
+
+            // ✅ Language Toggle State ஐ Set செய்யவும்
+            if (langToggle) {
+                langToggle.checked = (currentLang === 'ta');
+
+                // ✅ Language Toggle Event Listener
+                langToggle.addEventListener('change', function () {
+                    currentLang = this.checked ? 'ta' : 'en';
+                    // ✅ Local Storage-ல் Save செய்யவும்
+                    localStorage.setItem('skSilversLanguage', currentLang);
+                    updateLanguage();
+                });
+            }
+
+            // 🔥 FIXED: Mobile Menu Functionality
+            function initMobileMenu() {
+                if (mobileToggle && navMenu) {
+                    mobileToggle.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        e.preventDefault();
+
+                        navMenu.classList.toggle('active');
+
+                        // Change icon
+                        const icon = this.querySelector('i');
+                        if (navMenu.classList.contains('active')) {
+                            icon.className = 'fas fa-times';
+                            // Prevent body scrolling when menu is open on mobile
+                            if (window.innerWidth <= 768) {
+                                document.body.style.overflow = 'hidden';
+                            }
+                        } else {
+                            icon.className = 'fas fa-bars';
+                            document.body.style.overflow = '';
+                        }
+                    });
+
+                    // Close menu when clicking on a link (mobile only)
+                    if (window.innerWidth <= 768) {
+                        const navLinks = navMenu.querySelectorAll('a');
+                        navLinks.forEach(link => {
+                            link.addEventListener('click', function () {
+                                navMenu.classList.remove('active');
+                                mobileToggle.querySelector('i').className = 'fas fa-bars';
+                                document.body.style.overflow = '';
+                            });
+                        });
+                    }
+
+                    // Close menu when clicking outside (mobile only)
+                    document.addEventListener('click', function (e) {
+                        if (window.innerWidth <= 768 &&
+                            navMenu.classList.contains('active') &&
+                            !navMenu.contains(e.target) &&
+                            !mobileToggle.contains(e.target)) {
+                            navMenu.classList.remove('active');
+                            mobileToggle.querySelector('i').className = 'fas fa-bars';
+                            document.body.style.overflow = '';
+                        }
+                    });
+
+                    // Handle window resize
+                    window.addEventListener('resize', function () {
+                        if (window.innerWidth > 768) {
+                            navMenu.classList.remove('active');
+                            document.body.style.overflow = '';
+                            if (mobileToggle.querySelector('i')) {
+                                mobileToggle.querySelector('i').className = 'fas fa-bars';
+                            }
+                        }
+                    });
+                }
+            }
+
+            // 🔥 FIXED: FAQ Functionality (Works on Mobile)
+            function initFAQ() {
+                const faqQuestions = document.querySelectorAll('.faq-question');
+
+                if (faqQuestions.length > 0) {
+                    faqQuestions.forEach(question => {
+                        // Use both click and touch events for mobile compatibility
+                        question.addEventListener('click', handleFAQClick);
+                        question.addEventListener('touchstart', handleFAQClick);
+
+                        // Remove touch feedback to avoid double triggering
+                        question.addEventListener('touchend', function (e) {
+                            e.preventDefault();
+                        });
+                    });
+                }
+
+                function handleFAQClick(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const faqItem = this.parentElement;
+                    const isActive = faqItem.classList.contains('active');
+
+                    // Close all FAQ items
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+
+                    // If clicked item wasn't active, open it
+                    if (!isActive) {
+                        faqItem.classList.add('active');
+                    }
+                }
+            }
+
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                if (mainHeader) {
+                    if (window.scrollY > 100) {
+                        mainHeader.classList.add('scrolled');
+                    } else {
+                        mainHeader.classList.remove('scrolled');
+                    }
+                }
+
+                // Show/hide back to top button
+                if (backToTopBtn) {
+                    if (window.scrollY > 300) {
+                        backToTopBtn.classList.add('show');
+                    } else {
+                        backToTopBtn.classList.remove('show');
+                    }
+                }
+            });
+
+            // Back to top functionality
+            if (backToTopBtn) {
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Function to update language
+            function updateLanguage() {
+                // Update all translatable elements with HTML support
+                document.querySelectorAll('[id]').forEach(element => {
+                    const id = element.id;
+                    if (translations[currentLang][id]) {
+                        // Use innerHTML instead of textContent to support HTML tags
+                        element.innerHTML = translations[currentLang][id];
+                    }
+                });
+
+                // Update navigation links (use textContent for links to avoid HTML injection)
+                const homeLink = document.querySelector('nav a[href="index.html"]');
+                const servicesLink = document.querySelector('nav a[href="services.html"]');
+                const contactLink = document.querySelector('nav a[href="contact.html"]');
+
+                if (homeLink) homeLink.textContent = translations[currentLang].home.replace(/<[^>]*>/g, '');
+                if (servicesLink) servicesLink.textContent = translations[currentLang].services.replace(/<[^>]*>/g, '');
+                if (contactLink) contactLink.textContent = translations[currentLang].contact.replace(/<[^>]*>/g, '');
+
+                // Update language toggle labels
+                const enLabel = document.getElementById('enLabel');
+                const taLabel = document.getElementById('taLabel');
+                if (enLabel && taLabel) {
+                    if (currentLang === 'en') {
+                        enLabel.style.fontWeight = 'bold';
+                        taLabel.style.fontWeight = 'normal';
+                    } else {
+                        enLabel.style.fontWeight = 'normal';
+                        taLabel.style.fontWeight = 'bold';
+                    }
+                }
+
+                // Add Tamil font class to appropriate elements
+                const tamilElements = document.querySelectorAll('h1, h2, h3, p, span, a, button, label, .testimonial-text, .stat-text, .feature-card p, .faq-question, .faq-answer p');
+                if (currentLang === 'ta') {
+                    tamilElements.forEach(el => el.classList.add('tamil-font'));
+                } else {
+                    tamilElements.forEach(el => el.classList.remove('tamil-font'));
+                }
+            }
+
+            // Animated counter for stats
+            function animateCounter() {
+                statNumbers.forEach(stat => {
+                    const target = parseInt(stat.getAttribute('data-count'));
+                    const duration = 2000;
+                    const step = target / (duration / 16);
+                    let current = 0;
+
+                    const counter = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            stat.textContent = target.toLocaleString();
+                            clearInterval(counter);
+                        } else {
+                            stat.textContent = Math.floor(current).toLocaleString();
+                        }
+                    }, 16);
+                });
+            }
+
+            // Carousel functionality
+            let currentSlide = 0;
+            const carousel = document.getElementById('carousel');
+            const carouselContainer = document.querySelector('.carousel-container');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const indicators = document.querySelectorAll('.carousel-indicators .indicator');
+            const totalSlides = 5;
+
+            // Initialize carousel
+            function initCarousel() {
+                if (!carousel) return;
+
+                updateCarousel();
+
+                // Auto slide every 5 seconds
+                let carouselInterval = setInterval(() => {
+                    nextSlide();
+                }, 5000);
+
+                // Pause on hover
+                if (carouselContainer) {
+                    carouselContainer.addEventListener('mouseenter', () => {
+                        clearInterval(carouselInterval);
+                    });
+
+                    carouselContainer.addEventListener('mouseleave', () => {
+                        carouselInterval = setInterval(() => {
+                            nextSlide();
+                        }, 5000);
+                    });
+                }
+            }
+
+            // Go to next slide
+            function nextSlide() {
+                if (!carousel) return;
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            }
+
+            // Go to previous slide
+            function prevSlide() {
+                if (!carousel) return;
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            }
+
+            // Update carousel position and indicators
+            function updateCarousel() {
+                if (!carousel) return;
+                carousel.style.transform = `translateX(-${currentSlide * 20}%)`;
+
+                // Update indicators
+                indicators.forEach((indicator, index) => {
+                    if (index === currentSlide) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+
+            // Go to specific slide
+            function goToSlide(index) {
+                if (!carousel) return;
+                currentSlide = index;
+                updateCarousel();
+            }
+
+            // Event listeners for carousel
+            if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+            if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+            if (indicators.length > 0) {
+                indicators.forEach(indicator => {
+                    indicator.addEventListener('click', () => {
+                        const index = parseInt(indicator.getAttribute('data-index'));
+                        goToSlide(index);
+                    });
+                });
+            }
+
+            // Testimonial Slider functionality
+            let currentTestimonialSlide = 0;
+            const testimonialSlider = document.getElementById('testimonialSlider');
+            const prevSlideBtn = document.getElementById('prevSlideBtn');
+            const nextSlideBtn = document.getElementById('nextSlideBtn');
+            const sliderDots = document.querySelectorAll('.slider-dot');
+            const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+            const totalTestimonialSlides = testimonialSlides.length;
+
+            function updateTestimonialSlider() {
+                if (!testimonialSlider) return;
+                testimonialSlider.style.transform = `translateX(-${currentTestimonialSlide * 100}%)`;
+
+                // Update dots
+                sliderDots.forEach((dot, index) => {
+                    if (index === currentTestimonialSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+
+            function nextTestimonialSlide() {
+                if (!testimonialSlider) return;
+                currentTestimonialSlide = (currentTestimonialSlide + 1) % totalTestimonialSlides;
+                updateTestimonialSlider();
+            }
+
+            function prevTestimonialSlide() {
+                if (!testimonialSlider) return;
+                currentTestimonialSlide = (currentTestimonialSlide - 1 + totalTestimonialSlides) % totalTestimonialSlides;
+                updateTestimonialSlider();
+            }
+
+            function goToTestimonialSlide(index) {
+                if (!testimonialSlider) return;
+                currentTestimonialSlide = index;
+                updateTestimonialSlider();
+            }
+
+            // Event listeners for testimonial slider
+            if (prevSlideBtn) prevSlideBtn.addEventListener('click', prevTestimonialSlide);
+            if (nextSlideBtn) nextSlideBtn.addEventListener('click', nextTestimonialSlide);
+
+            if (sliderDots.length > 0) {
+                sliderDots.forEach(dot => {
+                    dot.addEventListener('click', () => {
+                        const index = parseInt(dot.getAttribute('data-slide'));
+                        goToTestimonialSlide(index);
+                    });
+                });
+            }
+
+            // Auto slide testimonials every 8 seconds
+            let testimonialInterval;
+            if (testimonialSlider) {
+                testimonialInterval = setInterval(() => {
+                    nextTestimonialSlide();
+                }, 8000);
+
+                // Pause testimonial slider on hover
+                testimonialSlider.addEventListener('mouseenter', () => {
+                    clearInterval(testimonialInterval);
+                });
+
+                testimonialSlider.addEventListener('mouseleave', () => {
+                    testimonialInterval = setInterval(() => {
+                        nextTestimonialSlide();
+                    }, 8000);
+                });
+            }
+
+            // Initialize animations on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+
+                        // Trigger counter animation for stats
+                        if (entry.target.classList.contains('stats')) {
+                            animateCounter();
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            const animatedElements = document.querySelectorAll('.feature-card, .gallery-item, .testimonial-card, .stat-item, .faq-item');
+            if (animatedElements.length > 0) {
+                animatedElements.forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    observer.observe(card);
+                });
+            }
+
+            // Also observe stats section
+            const statsSection = document.querySelector('.stats');
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+
+            // ✅ முதலில் Language Update செய்யவும்
+            updateLanguage();
+
+            // Initialize mobile menu
+            initMobileMenu();
+
+            // Initialize FAQ
+            initFAQ();
+
+            // Initialize carousel
+            initCarousel();
+
+            // Initialize testimonial slider
+            updateTestimonialSlider();
+
+            // Initialize header scroll effect
+            window.dispatchEvent(new Event('scroll'));
+
+        }); // End of DOMContentLoaded
+
+        function openWhatsApp(event) {
+            event.preventDefault(); // prevent default form submission
+
+            const phoneInput = document.getElementById('phoneNumber').value.trim();
+
+            if (!phoneInput) {
+                alert("Please enter your phone number!");
+                return;
+            }
+
+            // Replace with your WhatsApp number (international format, no +)
+            const myNumber = "917867859665"; // Example: India number
+            const message = encodeURIComponent(`Hello, I want a quote. My phone number is ${phoneInput}`);
+
+            // Open WhatsApp link
+            window.open(`https://wa.me/${myNumber}?text=${message}`, "_blank");
+        }
+    </script>
+</body>
+
+</html>

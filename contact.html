@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SK Silvers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header id="mainHeader">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-highlight">SK</span>
+                <span class="logo-text">Silver Buyer & Seller</span>
+            </a>
+
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav>
+                <ul id="navMenu">
+                    <!-- ✅ Add IDs to all navigation links -->
+                    <li><a href="index.html" id="navHome">Home</a></li>
+                    <li><a href="services.html" id="navServices">Services</a></li>
+                    <li><a href="contact.html" class="nav-active" id="navContact">Contact</a></li>
+
+                    <!-- Toggle Button -->
+                    <div class="lang-toggle">
+                        <span id="enLabel">English</span>
+                        <label class="switch">
+                            <input type="checkbox" id="langToggle">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="taLabel">தமிழ்</span>
+                    </div>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Hero Banner Section -->
+    <section class="hero-banner">
+        <div class="banner-background"></div>
+        <div class="container banner-content">
+            <div>
+                <h1 class="banner-title" id="heroTitle">Contact Silver Elegance</h1>
+                <p class="banner-subtitle" id="heroSubtitle">Three decades of crafting timeless silver treasures. Let's
+                    create something extraordinary together.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page Content -->
+    <section class="page">
+        <div class="container">
+            <div class="page-title">
+                <h2 id="contactTitle">Get In Touch</h2>
+                <p id="contactSubtitle" style="max-width: 800px; margin: 20px auto 0; color: #555; font-size: 1.2rem;">
+                    We'd love to hear from you. Whether you have a question about our services, need a quote, or want to
+                    discuss a custom project, our team is ready to help.
+                </p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3 id="addressTitle">Our Studio</h3>
+                            <p id="addressText">123 Silver Street, Jewelry District<br>Chennai, Tamil Nadu
+                                600001<br>India</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3 id="phoneTitle">Call Us</h3>
+                            <p id="phoneNumbers">+91 98765 43210<br>+91 87654 32109</p>
+                            <p id="phoneHours">Mon-Sat: 10AM-8PM, Sun: 11AM-6PM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3 id="emailTitle">Email Us</h3>
+                            <p>sksilverbuyer@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3 id="hoursTitle">Business Hours</h3>
+                            <p id="hoursText">Monday - Saturday: 10:00 AM - 8:00 PM<br>Sunday: 11:00 AM - 6:00 PM</p>
+                            <p id="holidayNote">Closed on National Holidays</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form" id="contactForm">
+                    <form id="contactFormElement">
+                        <div class="form-group">
+                            <label for="name" id="nameLabel">Your Name *</label>
+                            <input type="text" id="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" id="emailLabel">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="sksilvers@email.com"
+                                pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" required>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="phone" id="phoneLabel">Phone Number</label>
+                            <input type="tel" id="phone" maxlength="10" placeholder="Enter 10-digit number"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service" id="serviceLabel">Service Interested In</label>
+                            <select id="service">
+                                <option value="" id="serviceOptionDefault">Select a service</option>
+                                <option value="silver-buy" id="serviceOption1">Silver Buy</option>
+                                <option value="silver-sell" id="serviceOption2">Silver Sell</option>
+                                <option value="silver-polish" id="serviceOption3">Silver Polishing</option>
+                                <option value="old-silver-exchange" id="serviceOption4">Old Silver Exchange</option>
+                                <option value="silver-rate-enquiry" id="serviceOption5">Silver Rate Enquiry</option>
+                                <option value="bulk-silver" id="serviceOption6">Bulk Silver Buy / Sell</option>
+                                <option value="other" id="serviceOption7">Other Silver Related Enquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" id="messageLabel">Your Message *</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            <span id="submitBtn">Send Message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rounded Sticky Social Icons -->
+    <div class="sticky-social rounded">
+        <a href="tel:+918310983412" class="call" title="Call Us">
+            <i class="fas fa-phone"></i>
+        </a>
+        <a href="https://wa.me/917867859665" target="_blank" class="whatsapp" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.instagram.com/sksilverbuyer/?hl=en" target="_blank" class="instagram" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61587122295375" target="_blank" class="facebook"
+            title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Get In Touch -->
+            <div class="footer-box">
+                <h3 id="footerGetInTouch">Get In Touch</h3>
+                <ul class="footer-contact">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="footerAddress">No.64 Uppara Street, Coimbatore - 641001</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span id="footerPhone">78678 59665<br>83109 83412</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span id="footerEmail">sksilverbuyer@gmail.com</span>
+                    </li>
+                    <li class="gst-line">
+                        <i class="fas fa-file-invoice"></i>
+                        <span id="footerGST"><strong>GSTIN:</strong> 33EQAPA2263M2Z2</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-box">
+                <h3 id="footerQuickLinks">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html" id="footerHome">› Home</a></li>
+                    <li><a href="services.html" id="footerServices">› Services</a></li>
+                    <li><a href="contact.html" id="footerContact">› Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Mini Gallery -->
+            <div class="footer-box">
+                <h3 id="footerMiniGallery">Mini Gallery</h3>
+                <div class="footer-gallery">
+                    <img src="./images/f1.webp" alt="Silver Item 1">
+                    <img src="./images/f2.jpeg" alt="Silver Item 2">
+                    <img src="./images/f3.jfif" alt="Silver Item 3">
+                    <img src="./images/f4.webp" alt="Silver Item 4">
+                    <img src="./images/f5.webp" alt="Silver Item 5">
+                    <img src="./images/f6.jpg" alt="Silver Item 6">
+                </div>
+            </div>
+
+            <!-- Consultation -->
+            <div class="footer-box">
+                <h3 id="footerConsultationTitle">Get Free Consultation</h3>
+                <p id="footerConsultationText">
+                    Share your contact details and our interior experts
+                    will call you with design ideas & pricing.
+                </p>
+                <form class="footer-form" onsubmit="openWhatsApp(event)">
+                    <input type="tel" id="phoneNumber" placeholder="Your Phone Number" required maxlength="10"
+                        pattern="[0-9]{10}" inputmode="numeric"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);">
+
+                    <button type="submit" id="footerGetQuote">Get Quote</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 SK Silver Buyer and Seller. All Rights Reserved.<br>
+            Designed by <strong>Rohil Technology</strong>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            // Set current year in footer
+            const currentYearElement = document.getElementById('currentYear');
+            if (currentYearElement) {
+                currentYearElement.textContent = new Date().getFullYear();
+            }
+
+            // Extended language data for contact page
+            const translations = {
+                en: {
+                    // Navigation
+                    navHome: "Home",
+                    navServices: "Services",
+                    navContact: "Contact",
+                    enLabel: "English",
+                    taLabel: "தமிழ்",
+
+                    // Hero Banner
+                    heroTitle: "Contact SK Silvers",
+                    heroSubtitle: "Trusted silver buyers and sellers. Get the best value for your silver with transparent pricing.",
+
+                    // Contact Page
+                    contactTitle: "Get In Touch",
+                    contactSubtitle: "Have questions about silver buying, selling, polishing, or old silver exchange? Our team is ready to assist you with fair pricing and expert guidance.",
+
+                    // Address
+                    addressTitle: "Our Location",
+                    addressText: "No.64 Uppara Street,<br>Coimbatore - 641001<br>Tamil Nadu, India",
+
+                    // Phone
+                    phoneTitle: "Call Us",
+                    phoneNumbers: "+91 78678 59665<br>+91 83109 83412",
+                    phoneHours: "Mon - Sat: 9:00 AM - 6:00 PM<br>Sun: 11:00 AM - 6:00 PM",
+
+                    // Email
+                    emailTitle: "Email Us",
+
+                    // Business Hours
+                    hoursTitle: "Business Hours",
+                    hoursText: "Monday - Saturday: 9:00 AM - 6:00 PM<br>Sunday: 11:00 AM - 6:00 PM",
+                    holidayNote: "Closed on National Holidays",
+
+                    // Form Labels
+                    nameLabel: "Your Name *",
+                    emailLabel: "Email Address *",
+                    phoneLabel: "Phone Number",
+                    serviceLabel: "Service Interested In",
+                    serviceOptionDefault: "Select a service",
+                    serviceOption1: "Silver Buy",
+                    serviceOption2: "Silver Sell",
+                    serviceOption3: "Silver Polishing",
+                    serviceOption4: "Old Silver Exchange",
+                    serviceOption5: "Silver Rate Enquiry",
+                    serviceOption6: "Bulk Silver Buy / Sell",
+                    serviceOption7: "Other Silver Related Enquiry",
+                    messageLabel: "Your Message *",
+                    submitBtn: "Send Message",
+
+
+                    // Footer
+                    footerGetInTouch: "Get In Touch",
+                    footerAddress: "No.64 Uppara Street, Coimbatore - 641001",
+                    footerPhone: "78678 59665<br>83109 83412",
+                    footerEmail: "sksilverbuyer@gmail.com",
+                    footerGST: "<strong>GSTIN:</strong> 33EQAPA2263M2Z2",
+                    footerQuickLinks: "Quick Links",
+                    footerMiniGallery: "Mini Gallery",
+                    footerConsultationTitle: "Get Free Consultation",
+                    footerConsultationText: "Share your contact details and our interior experts will call you with design ideas & pricing.",
+                    footerHome: "Home",
+                    footerServices: "Services",
+                    footerContact: "Contact",
+                    footerGetQuote: "Get Quote",
+
+                    // Button texts
+                    viewMore: "VIEW MORE DETAILS",
+                    viewLess: "VIEW LESS",
+                },
+                ta: {
+                    // Navigation
+                    navHome: "முகப்பு",
+                    navServices: "சேவைகள்",
+                    navContact: "தொடர்புக்கு",
+                    enLabel: "English",
+                    taLabel: "தமிழ்",
+
+                    // Hero Banner
+                    heroTitle: "SK Silvers தொடர்புக்கு",
+                    heroSubtitle: "நம்பகமான வெள்ளி வாங்கல் மற்றும் விற்பனை. தெளிவான விலையுடன் உங்கள் வெள்ளிக்கு சிறந்த மதிப்பை வழங்குகிறோம்.",
+
+                    // Contact Page
+                    contactTitle: "தொடர்பு கொள்ள",
+                    contactSubtitle: "வெள்ளி வாங்குதல், விற்பனை, மெருகூட்டல் அல்லது பழைய வெள்ளி மாற்றுதல் குறித்து கேள்விகள் உள்ளதா? நியாயமான விலையும் நிபுணர் வழிகாட்டலும் வழங்க எங்கள் குழு தயாராக உள்ளது.",
+
+                    // Address
+                    addressTitle: "எங்கள் முகவரி",
+                    addressText: "எண்.64, உப்பரா தெரு,<br>கோயம்புத்தூர் - 641001<br>தமிழ்நாடு, இந்தியா",
+
+                    // Phone
+                    phoneTitle: "எங்களை அழைக்கவும்",
+                    phoneNumbers: "+91 78678 59665<br>+91 83109 83412",
+                    phoneHours: "திங்கள் - சனி: காலை 9:00 - மாலை 6:00<br>ஞாயிறு: காலை 11:00 - மாலை 6:00",
+
+                    // Email
+                    emailTitle: "மின்னஞ்சல் அனுப்பவும்",
+
+                    // Business Hours
+                    hoursTitle: "வணிக நேரம்",
+                    hoursText: "திங்கள் - சனி: காலை 9:00 - மாலை 6:00<br>ஞாயிறு: காலை 11:00 - மாலை 6:00",
+                    holidayNote: "தேசிய விடுமுறைகளில் மூடப்பட்டிருக்கும்",
+
+                    // Form Labels
+                    nameLabel: "உங்கள் பெயர் *",
+                    emailLabel: "மின்னஞ்சல் முகவரி *",
+                    phoneLabel: "தொலைபேசி எண்",
+                    serviceLabel: "விருப்பமுள்ள சேவை",
+                    serviceOptionDefault: "ஒரு சேவையைத் தேர்ந்தெடுக்கவும்",
+                    serviceOption1: "வெள்ளி வாங்குதல்",
+                    serviceOption2: "வெள்ளி விற்பனை",
+                    serviceOption3: "வெள்ளி மெருகூட்டல்",
+                    serviceOption4: "பழைய வெள்ளி மாற்றுதல்",
+                    serviceOption5: "வெள்ளி விலை விசாரணை",
+                    serviceOption6: "மொத்த வெள்ளி வாங்கல் / விற்பனை",
+                    serviceOption7: "மற்ற வெள்ளி தொடர்பான விசாரணை",
+                    messageLabel: "உங்கள் செய்தி *",
+                    submitBtn: "செய்தி அனுப்பவும்",
+
+                    // Footer
+                    footerGetInTouch: "தொடர்பு கொள்ளவும்",
+                    footerAddress: "எண்.64 உப்பரா தெரு, கோயம்புத்தூர் - 641001",
+                    footerPhone: "78678 59665<br>83109 83412",
+                    footerEmail: "sksilverbuyer@gmail.com",
+                    footerGST: "<strong>GSTIN:</strong> 33EQAPA2263M2Z2",
+                    footerQuickLinks: "விரைவு இணைப்புகள்",
+                    footerMiniGallery: "சிறிய கேலரி",
+                    footerConsultationTitle: "இலவச ஆலோசனை பெறுக",
+                    footerConsultationText: "உங்கள் தொடர்பு விவரங்களைப் பகிர்ந்து கொள்ளுங்கள், எங்கள் உட்புற நிபுணர்கள் வடிவமைப்பு யோசனைகள் & விலை நிர்ணயத்துடன் உங்களைத் தொடர்புகொள்வார்கள்.",
+                    footerHome: "முகப்பு",
+                    footerServices: "சேவைகள்",
+                    footerContact: "தொடர்புக்கு",
+                    footerGetQuote: "மேற்கோள் பெறுங்கள்",
+
+                    // Tamil
+                    viewMoreTa: "மேலும் விவரங்கள் பார்க்க",
+                    viewLessTa: "குறைவாக பார்க்க",
+                }
+            };
+
+            // ✅ Local Storage-ல் இருந்து மொழி preference ஐப் பெறவும்
+            let currentLang = localStorage.getItem('skSilversLanguage') || 'en';
+
+            // DOM Elements
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+            const langToggle = document.getElementById('langToggle');
+            const mainHeader = document.getElementById('mainHeader');
+            const backToTopBtn = document.getElementById('backToTop');
+            const contactForm = document.getElementById('contactFormElement');
+            const footerForm = document.querySelector('.footer-form');
+
+            // ✅ Language Toggle State ஐ Set செய்யவும்
+            if (langToggle) {
+                langToggle.checked = (currentLang === 'ta');
+
+                // ✅ Language Toggle Event Listener
+                langToggle.addEventListener('change', function () {
+                    currentLang = this.checked ? 'ta' : 'en';
+                    // ✅ Local Storage-ல் Save செய்யவும்
+                    localStorage.setItem('skSilversLanguage', currentLang);
+                    updateLanguage();
+                });
+            }
+
+            // Mobile menu functionality
+            if (mobileToggle && navMenu) {
+                mobileToggle.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    e.preventDefault();
+
+                    navMenu.classList.toggle('active');
+
+                    // Change icon
+                    const icon = this.querySelector('i');
+                    if (navMenu.classList.contains('active')) {
+                        icon.className = 'fas fa-times';
+                        // Prevent body scrolling when menu is open on mobile
+                        if (window.innerWidth <= 768) {
+                            document.body.style.overflow = 'hidden';
+                        }
+                    } else {
+                        icon.className = 'fas fa-bars';
+                        document.body.style.overflow = '';
+                    }
+                });
+
+                // Close menu when clicking on a link (mobile only)
+                if (window.innerWidth <= 768) {
+                    const navLinks = navMenu.querySelectorAll('a');
+                    navLinks.forEach(link => {
+                        link.addEventListener('click', function () {
+                            navMenu.classList.remove('active');
+                            mobileToggle.querySelector('i').className = 'fas fa-bars';
+                            document.body.style.overflow = '';
+                        });
+                    });
+                }
+
+                // Close menu when clicking outside (mobile only)
+                document.addEventListener('click', function (e) {
+                    if (window.innerWidth <= 768 &&
+                        navMenu.classList.contains('active') &&
+                        !navMenu.contains(e.target) &&
+                        !mobileToggle.contains(e.target)) {
+                        navMenu.classList.remove('active');
+                        mobileToggle.querySelector('i').className = 'fas fa-bars';
+                        document.body.style.overflow = '';
+                    }
+                });
+
+                // Handle window resize
+                window.addEventListener('resize', function () {
+                    if (window.innerWidth > 768) {
+                        navMenu.classList.remove('active');
+                        document.body.style.overflow = '';
+                        if (mobileToggle.querySelector('i')) {
+                            mobileToggle.querySelector('i').className = 'fas fa-bars';
+                        }
+                    }
+                });
+            }
+
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                if (mainHeader) {
+                    if (window.scrollY > 100) {
+                        mainHeader.classList.add('scrolled');
+                    } else {
+                        mainHeader.classList.remove('scrolled');
+                    }
+                }
+
+                // Show/hide back to top button
+                if (backToTopBtn) {
+                    if (window.scrollY > 300) {
+                        backToTopBtn.classList.add('show');
+                    } else {
+                        backToTopBtn.classList.remove('show');
+                    }
+                }
+            });
+
+            // Back to top functionality
+            if (backToTopBtn) {
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // ✅ Function to update language
+            function updateLanguage() {
+                console.log("Current language:", currentLang);
+
+                // ✅ Update navigation links by ID
+                const navIds = ['navHome', 'navServices', 'navContact'];
+                navIds.forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element && translations[currentLang][id]) {
+                        element.textContent = translations[currentLang][id];
+                    }
+                });
+
+                // ✅ Update language toggle labels
+                const enLabel = document.getElementById('enLabel');
+                const taLabel = document.getElementById('taLabel');
+
+                if (enLabel && taLabel && translations[currentLang].enLabel && translations[currentLang].taLabel) {
+                    enLabel.textContent = translations[currentLang].enLabel;
+                    taLabel.textContent = translations[currentLang].taLabel;
+                    // Make ONLY active language bold + grey
+                    if (currentLang === 'en') {
+                        enLabel.style.fontWeight = 'bold';
+                        enLabel.style.color = '#fff';   // active grey
+
+                        taLabel.style.fontWeight = 'normal';
+                        taLabel.style.color = '';       // default color
+                    } else {
+                        taLabel.style.fontWeight = 'bold';
+                        taLabel.style.color = '#fff';   // active grey
+
+                        enLabel.style.fontWeight = 'normal';
+                        enLabel.style.color = '';       // default color
+                    }
+
+                }
+
+                // ✅ Update all other translatable elements
+                document.querySelectorAll('[id]').forEach(element => {
+                    const id = element.id;
+                    // Skip elements we already updated
+                    if (!navIds.includes(id) && id !== 'enLabel' && id !== 'taLabel') {
+                        if (translations[currentLang][id]) {
+                            element.innerHTML = translations[currentLang][id];
+                        }
+                    }
+                });
+
+                // ✅ Update phone input placeholder
+                const phoneInput = document.getElementById('phoneNumber');
+                if (phoneInput) {
+                    phoneInput.placeholder = currentLang === 'en' ? 'Your Phone Number' : 'உங்கள் தொலைபேசி எண்';
+                }
+
+                // ✅ Apply Tamil font to appropriate elements
+                const tamilFontElements = document.querySelectorAll(
+                    'h1, h2, h3, h4, p, span:not(.logo-text), a, button, label, option, .contact-details p, .footer-contact span, .footer-links a, .footer-box p'
+                );
+
+                if (currentLang === 'ta') {
+                    tamilFontElements.forEach(el => {
+                        el.style.fontFamily = "'Noto Sans Tamil', sans-serif";
+                    });
+                    // Keep logo in English font
+                    const logoText = document.querySelector('.logo-text');
+                    if (logoText) {
+                        logoText.style.fontFamily = "'Poppins', sans-serif";
+                    }
+                } else {
+                    tamilFontElements.forEach(el => {
+                        el.style.fontFamily = "'Poppins', sans-serif";
+                    });
+                }
+            }
+
+            // Form submission (Contact Form)
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Get form values
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const message = document.getElementById('message').value;
+
+                    // Simple form validation
+                    if (name && email && message) {
+                        // In a real application, you would send this data to a server
+                        if (currentLang === 'en') {
+                            alert(`Thank you ${name}! Your message has been sent. We'll contact you within 24 hours.`);
+                        } else {
+                            alert(`நன்றி ${name}! உங்கள் செய்தி அனுப்பப்பட்டது. 24 மணி நேரத்திற்குள் நாங்கள் உங்களைத் தொடர்பு கொள்வோம்.`);
+                        }
+
+                        // Reset form
+                        this.reset();
+                    } else {
+                        if (currentLang === 'en') {
+                            alert('Please fill in all required fields.');
+                        } else {
+                            alert('தயவு செய்து அனைத்து தேவையான புலங்களையும் நிரப்பவும்.');
+                        }
+                    }
+                });
+            }
+
+            // Footer form submission
+            if (footerForm) {
+                footerForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const phoneInput = this.querySelector('input[type="text"]');
+                    if (phoneInput && phoneInput.value.trim()) {
+                        if (currentLang === 'en') {
+                            alert(`Thank you! We'll call you at ${phoneInput.value} for a free consultation.`);
+                        } else {
+                            alert(`நன்றி! இலவச ஆலோசனைக்கு ${phoneInput.value} இலிருந்து உங்களை தொடர்பு கொள்வோம்.`);
+                        }
+                        phoneInput.value = '';
+                    } else {
+                        if (currentLang === 'en') {
+                            alert('Please enter your phone number.');
+                        } else {
+                            alert('தயவு செய்து உங்கள் தொலைபேசி எண்ணை உள்ளிடவும்.');
+                        }
+                    }
+                });
+            }
+
+            // Smooth scroll for links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (this.getAttribute('href') === '#') return;
+
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Initialize Leaflet Map
+            function initMap() {
+                // Coimbatore coordinates
+                const coimbatoreCoords = [11.0168, 76.9558];
+
+                // Create map
+                const map = L.map('map').setView(coimbatoreCoords, 15);
+
+                // Add OpenStreetMap tiles
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                    maxZoom: 19
+                }).addTo(map);
+
+                // Custom silver icon
+                const silverIcon = L.divIcon({
+                    html: '<i class="fas fa-gem" style="color: #c0c0c0; font-size: 2rem; text-shadow: 0 0 10px rgba(192, 192, 192, 0.8);"></i>',
+                    iconSize: [40, 40],
+                    className: 'silver-marker'
+                });
+
+                // Add marker
+                const marker = L.marker(coimbatoreCoords, { icon: silverIcon }).addTo(map);
+
+                // Add popup with current language
+                const popupContent = currentLang === 'en' ?
+                    `<div style="text-align: center; font-family: Poppins, sans-serif;">
+                        <h3 style="color: #0a3d2e; margin-bottom: 10px; font-weight: 600;">SK Silvers</h3>
+                        <p style="margin: 5px 0;">No.64 Uppara Street</p>
+                        <p style="margin: 5px 0;">Coimbatore - 641001</p>
+                        <p style="margin: 5px 0;"><i class="fas fa-phone" style="color: #0a3d2e;"></i> +91 78678 59665</p>
+                        <p style="margin: 5px 0;"><i class="fas fa-clock" style="color: #0a3d2e;"></i> Mon-Sat: 9AM-6PM</p>
+                    </div>` :
+                    `<div style="text-align: center; font-family: 'Noto Sans Tamil', sans-serif;">
+                        <h3 style="color: #0a3d2e; margin-bottom: 10px; font-weight: 600;">SK சில்வர்ஸ்</h3>
+                        <p style="margin: 5px 0;">எண்.64 உப்பரா தெரு</p>
+                        <p style="margin: 5px 0;">கோயம்புத்தூர் - 641001</p>
+                        <p style="margin: 5px 0;"><i class="fas fa-phone" style="color: #0a3d2e;"></i> +91 78678 59665</p>
+                        <p style="margin: 5px 0;"><i class="fas fa-clock" style="color: #0a3d2e;"></i> திங்-சனி: 9AM-6PM</p>
+                    </div>`;
+
+                marker.bindPopup(popupContent).openPopup();
+
+                // Add circle for visual effect
+                L.circle(coimbatoreCoords, {
+                    color: '#0a3d2e',
+                    fillColor: '#1b5e3e',
+                    fillOpacity: 0.2,
+                    radius: 200
+                }).addTo(map);
+            }
+
+            // Initialize animations on scroll
+            function initAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('animated');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe contact items for animation
+                document.querySelectorAll('.contact-item').forEach(item => {
+                    observer.observe(item);
+                });
+            }
+
+            // ✅ Initialize with saved language preference
+            updateLanguage();
+
+            // Initialize map and animations
+            initMap();
+            initAnimations();
+
+            // Initialize header scroll effect
+            if (window.scrollY > 100 && mainHeader) {
+                mainHeader.classList.add('scrolled');
+            }
+
+            // Initialize back to top button
+            if (window.scrollY > 300 && backToTopBtn) {
+                backToTopBtn.classList.add('show');
+            }
+
+            // Add floating animation to contact icons
+            const contactIcons = document.querySelectorAll('.contact-icon');
+            contactIcons.forEach((icon, index) => {
+                icon.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // Add parallax effect to hero banner
+            const bannerBackground = document.querySelector('.banner-background');
+            if (bannerBackground) {
+                window.addEventListener('scroll', () => {
+                    const scrolled = window.pageYOffset;
+                    bannerBackground.style.transform = `translateY(${scrolled * 0.3}px)`;
+                });
+            }
+
+        }); // End of DOMContentLoaded
+
+        function openWhatsApp(event) {
+            event.preventDefault(); // prevent default form submission
+
+            const phoneInput = document.getElementById('phoneNumber').value.trim();
+
+            if (!phoneInput) {
+                const currentLang = localStorage.getItem('skSilversLanguage') || 'en';
+                if (currentLang === 'en') {
+                    alert("Please enter your phone number!");
+                } else {
+                    alert("தயவு செய்து உங்கள் தொலைபேசி எண்ணை உள்ளிடவும்!");
+                }
+                return;
+            }
+
+            // Replace with your WhatsApp number (international format, no +)
+            const myNumber = "917867859665"; // Example: India number
+            const currentLang = localStorage.getItem('skSilversLanguage') || 'en';
+            const message = currentLang === 'en'
+                ? encodeURIComponent(`Hello, I want a quote. My phone number is ${phoneInput}`)
+                : encodeURIComponent(`வணக்கம், நான் ஒரு மேற்கோள் விரும்புகிறேன். என் தொலைபேசி எண் ${phoneInput}`);
+
+            // Open WhatsApp link
+            window.open(`https://wa.me/${myNumber}?text=${message}`, "_blank");
+        }
+    </script>
+</body>
+
+</html>
